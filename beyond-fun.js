@@ -15,31 +15,28 @@ document.addEventListener('DOMContentLoaded', function () {
         page.appendChild(s);
     });
 
-    /* ---------- Travel: dotted globe (drag to spin, click a pin) ---------- */
+    /* ---------- Travel: dotted globe with a plane circling it (drag to spin) ---------- */
     var globeContainer = document.querySelector('.globe-container');
-    var markers = Array.prototype.slice.call(document.querySelectorAll('.location-marker'));
-    if (globeContainer && markers.length) {
-        var places = markers.map(function (m) {
-            return {
-                name: m.dataset.location,
-                desc: m.dataset.description,
-                lat: parseFloat(m.style.getPropertyValue('--lat')),
-                lng: parseFloat(m.style.getPropertyValue('--lng'))
-            };
-        });
+    if (globeContainer) {
         var wrap = document.createElement('div');
         wrap.className = 'fun-globe-wrap';
-        wrap.innerHTML = '<canvas class="fun-globe" role="img" aria-label="Spinning globe with pins on places"></canvas>' +
-            '<div class="globe-hint">Drag to spin. Tap a pin or a place below.</div>' +
-            '<div class="globe-caption" aria-live="polite"><strong></strong><span></span></div>' +
-            '<div class="globe-chips"></div>';
+        wrap.innerHTML = '<canvas class="fun-globe" role="img" aria-label="Spinning globe with pins on places I have been"></canvas>' +
+            '<div class="globe-hint">places I\'ve been</div>';
         globeContainer.appendChild(wrap);
+        var places = [
+            { name: 'USA', lat: 39.5, lng: -98.4 },
+            { name: 'Hawaii', lat: 20.8, lng: -156.3 },
+            { name: 'El Salvador', lat: 13.8, lng: -88.9 },
+            { name: 'Iceland', lat: 64.9, lng: -19.0 },
+            { name: 'London', lat: 51.5, lng: -0.1 },
+            { name: 'Dubai', lat: 25.2, lng: 55.3 },
+            { name: 'India', lat: 17.7, lng: 83.2 }
+        ];
+
         var canvas = wrap.querySelector('canvas');
         var ctx = canvas.getContext('2d');
-        var cap = wrap.querySelector('.globe-caption');
-        var chipsBox = wrap.querySelector('.globe-chips');
         var D = Math.PI / 180;
-        var rotLng = -40, tilt = 18, targetLng = null, selected = 0, dragging = false, lastX = 0, size = 0, dpr = 1;
+        var rotLng = -40, tilt = 18, dragging = false, lastX = 0, size = 0, dpr = 1, planeA = 0.6;
 
         var dots = [];
         var N = 900;
@@ -63,29 +60,57 @@ document.addEventListener('DOMContentLoaded', function () {
             canvas.width = size * dpr;
             canvas.height = size * dpr;
         }
-        function select(i, spin) {
-            selected = i;
-            cap.querySelector('strong').textContent = places[i].name;
-            cap.querySelector('span').textContent = places[i].desc;
-            chipsBox.querySelectorAll('.globe-chip').forEach(function (c, j) { c.classList.toggle('active', j === i); });
-            if (spin) targetLng = -places[i].lng;
+        // orbit: a tilted ellipse around the globe
+        var orbitTilt = -14 * D;
+        function orbitPoint(a, cx, cy, R) {
+            var ox = Math.cos(a) * R * 1.32, oy = Math.sin(a) * R * 0.38;
+            return {
+                x: cx + ox * Math.cos(orbitTilt) - oy * Math.sin(orbitTilt),
+                y: cy + ox * Math.sin(orbitTilt) + oy * Math.cos(orbitTilt),
+                front: Math.sin(a) > 0
+            };
         }
-        places.forEach(function (p, i) {
-            var b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'globe-chip';
-            b.textContent = p.name;
-            b.addEventListener('click', function () { select(i, true); });
-            chipsBox.appendChild(b);
-        });
-        var pinScreen = [];
-        var t0 = performance.now();
-        function draw(now) {
+        function drawTrail(cx, cy, R, front) {
+            ctx.save();
+            ctx.setLineDash([2, 7]);
+            ctx.lineCap = 'round';
+            ctx.lineWidth = 2;
+            for (var i = 1; i <= 46; i++) {
+                var a1 = planeA - i * 0.045, a0 = a1 + 0.045;
+                var p0 = orbitPoint(a0, cx, cy, R), p1 = orbitPoint(a1, cx, cy, R);
+                if (p1.front !== front) continue;
+                ctx.strokeStyle = 'rgba(82,113,255,' + (0.55 * (1 - i / 46)).toFixed(3) + ')';
+                ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+            }
+            ctx.restore();
+        }
+        function drawPlane(cx, cy, R) {
+            var p = orbitPoint(planeA, cx, cy, R);
+            var q = orbitPoint(planeA + 0.02, cx, cy, R);
+            var ang = Math.atan2(q.y - p.y, q.x - p.x);
+            var scale = p.front ? 1 : 0.78;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(ang);
+            ctx.globalAlpha = p.front ? 1 : 0.45;
+            ctx.font = '900 ' + Math.round(20 * scale) + 'px "Font Awesome 6 Free"';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#ff6b6b';
+            ctx.fillText('', 0, 0); // fa-plane
+            ctx.restore();
+        }
+        function draw() {
             if (!size) resize();
             if (!size) { requestAnimationFrame(draw); return; }
-            var R = size * 0.42, cx = size / 2, cy = size / 2;
+            var R = size * 0.34, cx = size / 2, cy = size / 2;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             ctx.clearRect(0, 0, size, size);
+            var planeFront = orbitPoint(planeA, cx, cy, R).front;
+            // behind the globe
+            drawTrail(cx, cy, R, false);
+            if (!planeFront) drawPlane(cx, cy, R);
+            // globe
             var g = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
             g.addColorStop(0, '#ffffff');
             g.addColorStop(1, '#e8ecff');
@@ -97,61 +122,79 @@ document.addEventListener('DOMContentLoaded', function () {
                 ctx.fillStyle = 'rgba(82,113,255,' + (0.12 + p.z * 0.45).toFixed(3) + ')';
                 ctx.beginPath(); ctx.arc(cx + p.x * R, cy - p.y * R, 0.8 + p.z * 1.1, 0, Math.PI * 2); ctx.fill();
             }
-            pinScreen = [];
-            var pulse = (Math.sin((now - t0) / 400) + 1) / 2;
-            places.forEach(function (pl, i) {
+            // pins (places I've been)
+            var pulse = (Math.sin(performance.now() / 450) + 1) / 2;
+            places.forEach(function (pl) {
                 var p = project(pl.lat, pl.lng);
                 if (p.z <= 0.05) return;
-                var x = cx + p.x * R, y = cy - p.y * R;
-                pinScreen.push({ i: i, x: x, y: y });
-                var on = i === selected;
-                ctx.beginPath(); ctx.arc(x, y, (on ? 9 : 6) + pulse * 5, 0, Math.PI * 2);
-                ctx.fillStyle = on ? 'rgba(255,107,107,0.18)' : 'rgba(82,113,255,0.12)'; ctx.fill();
-                ctx.beginPath(); ctx.arc(x, y, on ? 6 : 4.5, 0, Math.PI * 2);
-                ctx.fillStyle = on ? '#ff6b6b' : '#5271ff'; ctx.fill();
-                ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke();
-                if (on) {
-                    ctx.font = '600 12px Poppins, sans-serif';
-                    var w = ctx.measureText(pl.name).width + 14;
-                    var lx = Math.min(Math.max(x - w / 2, 4), size - w - 4), ly = y - 30;
-                    ctx.fillStyle = 'rgba(44,62,80,0.88)';
-                    ctx.beginPath();
-                    if (ctx.roundRect) ctx.roundRect(lx, ly, w, 20, 10); else ctx.rect(lx, ly, w, 20);
-                    ctx.fill();
-                    ctx.fillStyle = '#fff'; ctx.fillText(pl.name, lx + 7, ly + 14);
-                }
+                var x = cx + p.x * R, y = cy - p.y * R, a = Math.min(1, p.z * 2.2);
+                ctx.beginPath(); ctx.arc(x, y, 6 + pulse * 5, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255,107,107,' + (0.18 * a).toFixed(3) + ')'; ctx.fill();
+                ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+                ctx.globalAlpha = a; ctx.fillStyle = '#ff6b6b'; ctx.fill();
+                ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.globalAlpha = 1;
             });
-            if (!dragging) {
-                if (targetLng !== null) {
-                    var diff = ((targetLng - rotLng + 540) % 360) - 180;
-                    rotLng += diff * 0.08;
-                    if (Math.abs(diff) < 0.2) targetLng = null;
-                } else if (!reduceMotion) {
-                    rotLng += 0.12;
-                }
-            }
+            // in front of the globe
+            drawTrail(cx, cy, R, true);
+            if (planeFront) drawPlane(cx, cy, R);
+            if (!dragging && !reduceMotion) rotLng += 0.12;
+            if (!reduceMotion) planeA += 0.012;
             requestAnimationFrame(draw);
         }
         canvas.addEventListener('pointerdown', function (e) {
             dragging = true; lastX = e.clientX; canvas.classList.add('dragging');
-            canvas.setPointerCapture(e.pointerId); targetLng = null;
-            canvas._downX = e.clientX; canvas._downY = e.clientY;
+            canvas.setPointerCapture(e.pointerId);
         });
         canvas.addEventListener('pointermove', function (e) {
             if (!dragging) return;
             rotLng += (e.clientX - lastX) * 0.4; lastX = e.clientX;
         });
-        canvas.addEventListener('pointerup', function (e) {
-            dragging = false; canvas.classList.remove('dragging');
-            if (Math.abs(e.clientX - canvas._downX) < 5 && Math.abs(e.clientY - canvas._downY) < 5) {
-                var r = canvas.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, best = null, bd = 400;
-                pinScreen.forEach(function (p) { var d = (p.x - mx) * (p.x - mx) + (p.y - my) * (p.y - my); if (d < bd) { bd = d; best = p; } });
-                if (best) select(best.i, false);
-            }
-        });
+        canvas.addEventListener('pointerup', function () { dragging = false; canvas.classList.remove('dragging'); });
         window.addEventListener('resize', function () { size = 0; });
-        select(0, false);
         requestAnimationFrame(draw);
+    }
+
+    /* ---------- Giving Back: hours ring + small stats ---------- */
+    var community = document.getElementById('community');
+    if (community) {
+        var visuals = community.querySelector('.hobby-visuals');
+        var hoursText = (community.querySelector('.hours-value') || {}).textContent || '120+';
+        var cards = community.querySelectorAll('.initiative-card');
+        var menteeMatch = (community.textContent.match(/(\d+\+?)\s+aspiring developers/) || [])[1];
+        var ringWrap = document.createElement('div');
+        ringWrap.className = 'giving-visual';
+        var C = 2 * Math.PI * 88;
+        ringWrap.innerHTML =
+            '<div class="hours-ring">' +
+                '<svg viewBox="0 0 200 200" aria-hidden="true">' +
+                    '<defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5271ff"/><stop offset="1" stop-color="#b39ddb"/></linearGradient></defs>' +
+                    '<circle cx="100" cy="100" r="88" class="ring-bg"/>' +
+                    '<circle cx="100" cy="100" r="88" class="ring-fg" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '"/>' +
+                '</svg>' +
+                '<div class="ring-center"><i class="fas fa-hands-helping" aria-hidden="true"></i><div class="ring-num"></div><div class="ring-label">volunteer hours a year</div></div>' +
+            '</div>' +
+            '<div class="giving-stats">' +
+                (menteeMatch ? '<div class="giving-stat"><strong>' + menteeMatch + '</strong><span>mentees a year</span></div>' : '') +
+                '<div class="giving-stat"><strong>' + cards.length + '</strong><span>initiatives</span></div>' +
+            '</div>';
+        ringWrap.querySelector('.ring-num').textContent = hoursText.trim();
+        visuals.innerHTML = '';
+        visuals.appendChild(ringWrap);
+        var fg = ringWrap.querySelector('.ring-fg');
+        function fillRing() { fg.style.strokeDashoffset = (C * 0.2).toFixed(1); }
+        function resetRing() { fg.style.transition = 'none'; fg.style.strokeDashoffset = C.toFixed(1); void fg.getBoundingClientRect(); fg.style.transition = ''; }
+        var tab = document.querySelector('.tab[data-tab="community"]');
+        if (tab) tab.addEventListener('click', function () { resetRing(); setTimeout(fillRing, 150); });
+        var gio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) { if (en.isIntersecting && community.classList.contains('active')) fillRing(); });
+        }, { threshold: 0.4 });
+        gio.observe(ringWrap);
+        // tint each initiative icon
+        var tints = [['#e8ecff', '#5271ff'], ['#ffe6e6', '#ff6b6b'], ['#eee8ff', '#8466e8']];
+        cards.forEach(function (c, i) {
+            var ic = c.querySelector('.initiative-icon');
+            if (ic) { ic.style.background = tints[i % 3][0]; ic.style.color = tints[i % 3][1]; }
+        });
     }
 
     /* ---------- How I Spend My Time: batteries that charge up ---------- */
@@ -232,9 +275,20 @@ document.addEventListener('DOMContentLoaded', function () {
     loveItems.forEach(function (li) { li.addEventListener('click', function () { burst(li); }); });
     if (wall && loveItems.length) {
         var grid = wall.querySelector('.love-wall-grid');
+        // soft tints of the battery colours, icon in the stronger shade
+        var hexTints = [
+            ['#e8ecff', '#5271ff'], ['#ffe6e6', '#ff6b6b'], ['#fff1dc', '#e8962a'],
+            ['#dff6f0', '#21a88a'], ['#eee8ff', '#8466e8']
+        ];
+        loveItems.forEach(function (li, i) {
+            var t = hexTints[i % hexTints.length];
+            li.style.setProperty('--bg', t[0]);
+            li.style.setProperty('--fg', t[1]);
+        });
         var layout = '';
         function buildRows() {
-            var pattern = window.innerWidth >= 700 ? [3, 4, 3] : [2, 3, 2, 3];
+            var n = loveItems.length;
+            var pattern = window.innerWidth >= 700 ? (n === 12 ? [5, 4, 3] : [3, 4, 3]) : (n === 12 ? [2, 3, 2, 3, 2] : [2, 3, 2, 3]);
             var key = pattern.join('');
             if (key === layout) return;
             layout = key;
