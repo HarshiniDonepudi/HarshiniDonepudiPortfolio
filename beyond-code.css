@@ -2333,3 +2333,25 @@ blockquote {
         font-size: 0.9rem;
     }
 }
+/* Fixes: keep the mobile menu fully hidden until opened, and keep its links visible on small screens */
+.mobile-menu {
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0.3s ease;
+}
+
+.mobile-menu.show {
+    visibility: visible;
+}
+
+@media (max-width: 768px) {
+    .mobile-menu .nav-links {
+        display: flex;
+    }
+}
+
+/* Icons (replacing emojis) */
+.tab-icon i, .dish-icon i, .art-icon i, .love-emoji i {
+    color: var(--primary);
+}
+.tab.active .tab-icon i { color: var(--primary); }
+.love-emoji i { background: linear-gradient(135deg, var(--primary), var(--accent, #ff6b6b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
