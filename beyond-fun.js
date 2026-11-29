@@ -1,51 +1,14 @@
 // Life Beyond Code: playful interactions
-// hero photo collage + ribbon, cooking steam, dotted globe, layered time jar, sticker sheet
+// hero ribbon, cooking steam, dotted globe, layered time jar, sticker sheet
 document.addEventListener('DOMContentLoaded', function () {
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var finePointer = window.matchMedia('(pointer: fine)').matches;
     var palette = ['#5271ff', '#ff6b6b', '#b39ddb', '#2c3e50', '#97a8ff']; // the page's own colours (last = lighter tint of the page blue)
     var confettiColors = ['#5271ff', '#ff6b6b', '#b39ddb', '#2c3e50', '#e8ecff'];
 
-    /* ---------- Hero: polaroid collage of her own photos + ribbon ---------- */
+    /* ---------- Hero: scrolling ribbon of her hobbies ---------- */
     var hero = document.querySelector('.beyond-code-hero');
     if (hero) {
-        var artImg = document.querySelector('#art .canvas img');
-        var recipePhotos = Array.prototype.slice.call(document.querySelectorAll('#cooking .recipe-page')).map(function (p) {
-            var bg = p.querySelector('.recipe-img').style.backgroundImage;
-            return { src: bg.replace(/^url\(["']?/, '').replace(/["']?\)$/, ''), cap: p.querySelector('h4').textContent.trim() };
-        });
-        var photos = [];
-        if (recipePhotos[0]) photos.push([recipePhotos[0], 7, 16, -9, 1.4, 170, 'rgba(82,113,255,0.28)', '']);
-        if (artImg) photos.push([{ src: artImg.getAttribute('src'), cap: 'Art & Gifts' }, 80, 12, 7, 1.1, 190, 'rgba(44,62,80,0.18)', '']);
-        if (recipePhotos[2]) photos.push([recipePhotos[2], 10, 58, 6, 0.9, 150, 'rgba(44,62,80,0.18)', 'hide-sm']);
-        if (recipePhotos[1]) photos.push([recipePhotos[1], 79, 56, -6, 1.3, 160, 'rgba(82,113,255,0.28)', 'hide-sm']);
-        var layer = document.createElement('div');
-        layer.className = 'hero-photos';
-        layer.setAttribute('aria-hidden', 'true');
-        photos.forEach(function (d, i) {
-            var el = document.createElement('div');
-            el.className = 'hero-photo ' + d[7];
-            el.style.left = d[1] + '%';
-            el.style.top = d[2] + '%';
-            el.style.setProperty('--rot', d[3] + 'deg');
-            el.style.setProperty('--depth', d[4]);
-            el.style.setProperty('--w', d[5] + 'px');
-            el.style.setProperty('--tape', d[6]);
-            el.style.setProperty('--in', (0.25 + i * 0.15) + 's');
-            el.innerHTML = '<div class="ph" style="background-image:url(\'' + d[0].src + '\')"></div><div class="cap"></div>';
-            el.querySelector('.cap').textContent = d[0].cap;
-            layer.appendChild(el);
-        });
-        hero.appendChild(layer);
-        // keep the right-hand photos inside the viewport on narrow screens
-        function placePhotos() {
-            layer.querySelectorAll('.hero-photo').forEach(function (el) {
-                var left = parseFloat(el.style.left);
-                if (left > 50) el.style.left = 'calc(' + left + '% - ' + (window.innerWidth < 769 ? 40 : 0) + 'px)';
-            });
-        }
-        placePhotos();
-
         var words = ['Cooking', 'Art & Gifts', 'Giving Back', 'Travel'];
         document.querySelectorAll('.love-text').forEach(function (t) { words.push(t.textContent.trim()); });
         var ribbon = document.createElement('div');
@@ -62,17 +25,6 @@ document.addEventListener('DOMContentLoaded', function () {
         ribbon.innerHTML = '<div class="track">' + html + html + '</div>';
         hero.appendChild(ribbon);
 
-        if (!reduceMotion && finePointer) {
-            hero.addEventListener('mousemove', function (e) {
-                var r = hero.getBoundingClientRect();
-                layer.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5) * -22);
-                layer.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5) * -22);
-            });
-            hero.addEventListener('mouseleave', function () {
-                layer.style.setProperty('--px', 0);
-                layer.style.setProperty('--py', 0);
-            });
-        }
     }
 
     /* ---------- Cooking: steam over the desserts ---------- */

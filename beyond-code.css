@@ -2909,3 +2909,9 @@ blockquote {
 @media (prefers-reduced-motion: reduce) {
     .ht-word, .ht-grad { animation: none !important; }
 }
+
+/* Hero without photos: a little more compact */
+.beyond-code-hero { min-height: 64vh; padding-top: 140px; padding-bottom: 110px; }
+@media (max-width: 768px) {
+    .beyond-code-hero { min-height: 520px; padding-bottom: 110px; }
+}
