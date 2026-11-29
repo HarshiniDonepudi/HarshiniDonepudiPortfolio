@@ -154,6 +154,49 @@ document.addEventListener('DOMContentLoaded', function () {
         requestAnimationFrame(draw);
     }
 
+    /* ---------- Giving Back: hours ring + small stats ---------- */
+    var community = document.getElementById('community');
+    if (community) {
+        var visuals = community.querySelector('.hobby-visuals');
+        var hoursText = (community.querySelector('.hours-value') || {}).textContent || '120+';
+        var cards = community.querySelectorAll('.initiative-card');
+        var menteeMatch = (community.textContent.match(/(\d+\+?)\s+aspiring developers/) || [])[1];
+        var ringWrap = document.createElement('div');
+        ringWrap.className = 'giving-visual';
+        var C = 2 * Math.PI * 88;
+        ringWrap.innerHTML =
+            '<div class="hours-ring">' +
+                '<svg viewBox="0 0 200 200" aria-hidden="true">' +
+                    '<defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5271ff"/><stop offset="1" stop-color="#b39ddb"/></linearGradient></defs>' +
+                    '<circle cx="100" cy="100" r="88" class="ring-bg"/>' +
+                    '<circle cx="100" cy="100" r="88" class="ring-fg" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + C.toFixed(1) + '"/>' +
+                '</svg>' +
+                '<div class="ring-center"><i class="fas fa-hands-helping" aria-hidden="true"></i><div class="ring-num"></div><div class="ring-label">volunteer hours a year</div></div>' +
+            '</div>' +
+            '<div class="giving-stats">' +
+                (menteeMatch ? '<div class="giving-stat"><strong>' + menteeMatch + '</strong><span>mentees a year</span></div>' : '') +
+                '<div class="giving-stat"><strong>' + cards.length + '</strong><span>initiatives</span></div>' +
+            '</div>';
+        ringWrap.querySelector('.ring-num').textContent = hoursText.trim();
+        visuals.innerHTML = '';
+        visuals.appendChild(ringWrap);
+        var fg = ringWrap.querySelector('.ring-fg');
+        function fillRing() { fg.style.strokeDashoffset = (C * 0.2).toFixed(1); }
+        function resetRing() { fg.style.transition = 'none'; fg.style.strokeDashoffset = C.toFixed(1); void fg.getBoundingClientRect(); fg.style.transition = ''; }
+        var tab = document.querySelector('.tab[data-tab="community"]');
+        if (tab) tab.addEventListener('click', function () { resetRing(); setTimeout(fillRing, 150); });
+        var gio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) { if (en.isIntersecting && community.classList.contains('active')) fillRing(); });
+        }, { threshold: 0.4 });
+        gio.observe(ringWrap);
+        // tint each initiative icon
+        var tints = [['#e8ecff', '#5271ff'], ['#ffe6e6', '#ff6b6b'], ['#eee8ff', '#8466e8']];
+        cards.forEach(function (c, i) {
+            var ic = c.querySelector('.initiative-icon');
+            if (ic) { ic.style.background = tints[i % 3][0]; ic.style.color = tints[i % 3][1]; }
+        });
+    }
+
     /* ---------- How I Spend My Time: batteries that charge up ---------- */
     var wheelBox = document.querySelector('.balance-wheel-container');
     var segs = Array.prototype.slice.call(document.querySelectorAll('.wheel-segment'));
