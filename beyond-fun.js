@@ -1,31 +1,10 @@
 // Life Beyond Code: playful interactions
-// hero ribbon, cooking steam, dotted globe, layered time jar, sticker sheet
+// cooking steam, dotted globe, layered time jar, sticker sheet
 document.addEventListener('DOMContentLoaded', function () {
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var finePointer = window.matchMedia('(pointer: fine)').matches;
     var palette = ['#5271ff', '#ff6b6b', '#b39ddb', '#2c3e50', '#97a8ff']; // the page's own colours (last = lighter tint of the page blue)
     var confettiColors = ['#5271ff', '#ff6b6b', '#b39ddb', '#2c3e50', '#e8ecff'];
-
-    /* ---------- Hero: scrolling ribbon of her hobbies ---------- */
-    var hero = document.querySelector('.beyond-code-hero');
-    if (hero) {
-        var words = ['Cooking', 'Art & Gifts', 'Giving Back', 'Travel'];
-        document.querySelectorAll('.love-text').forEach(function (t) { words.push(t.textContent.trim()); });
-        var ribbon = document.createElement('div');
-        ribbon.className = 'hero-ribbon';
-        ribbon.setAttribute('aria-hidden', 'true');
-        var html = '';
-        words.forEach(function (w, i) {
-            var span = document.createElement('span');
-            if (i % 4 === 3) { var em = document.createElement('em'); em.textContent = w; span.appendChild(em); }
-            else span.textContent = w;
-            span.insertAdjacentHTML('beforeend', '<i class="fas fa-star"></i>');
-            html += span.outerHTML;
-        });
-        ribbon.innerHTML = '<div class="track">' + html + html + '</div>';
-        hero.appendChild(ribbon);
-
-    }
 
     /* ---------- Cooking: steam over the desserts ---------- */
     document.querySelectorAll('.recipe-page').forEach(function (page) {

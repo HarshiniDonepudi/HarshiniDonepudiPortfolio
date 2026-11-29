@@ -2915,3 +2915,9 @@ blockquote {
 @media (max-width: 768px) {
     .beyond-code-hero { min-height: 520px; padding-bottom: 110px; }
 }
+
+/* Hero without the ribbon */
+.beyond-code-hero { min-height: 56vh; padding-bottom: 60px; }
+@media (max-width: 768px) {
+    .beyond-code-hero { min-height: 460px; padding-bottom: 50px; }
+}
