@@ -4808,6 +4808,7 @@ blockquote {
     .advertisement p { animation: none; white-space: normal; }
 }
     </style>
+    <script src="analytics.js"></script>
 </head>
 <body>
     <!-- Navbar -->
@@ -4856,7 +4857,7 @@ blockquote {
  
            <!-- Advertisement -->
            <div class="advertisement">
-            <p>Now: Forward-Deployed Machine Learning Engineer at Thesis Care (formerly Trovo Health) — building LLM agents, RAG and clinical decision support for 500+ patients • Cornell Tech MS, Health Tech '25 • Open to conversations on AI in healthcare</p>
+            <p>Open to full-time roles in healthcare AI: Machine Learning Engineer, Applied Scientist, Forward-Deployed Engineer • Currently ML Engineer at Thesis Care (formerly Trovo Health) • Cornell Tech MS, Health Tech '25 • Founder, Prep'd</p>
         </div>
     </header>
     <!-- About Section -->
@@ -6365,6 +6366,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (response.status == 200) {
                     result.classList.add('success');
                     result.innerHTML = json.message;
+                    if (window.trackEvent) window.trackEvent('generate_lead', { form: 'contact', subject: object.subject || '' });
                     form.reset();
                     
                     // Show success popup
