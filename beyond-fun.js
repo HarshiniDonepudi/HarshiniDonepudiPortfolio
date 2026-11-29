@@ -3,7 +3,8 @@
 document.addEventListener('DOMContentLoaded', function () {
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var finePointer = window.matchMedia('(pointer: fine)').matches;
-    var palette = ['#5271ff', '#ff6b6b', '#ffb547', '#2ec4a6', '#9b7bff'];
+    var palette = ['#5271ff', '#ff6b6b', '#b39ddb', '#2c3e50', '#97a8ff']; // the page's own colours (last = lighter tint of the page blue)
+    var confettiColors = ['#5271ff', '#ff6b6b', '#b39ddb', '#2c3e50', '#e8ecff'];
 
     /* ---------- Hero: polaroid collage of her own photos + ribbon ---------- */
     var hero = document.querySelector('.beyond-code-hero');
@@ -14,10 +15,10 @@ document.addEventListener('DOMContentLoaded', function () {
             return { src: bg.replace(/^url\(["']?/, '').replace(/["']?\)$/, ''), cap: p.querySelector('h4').textContent.trim() };
         });
         var photos = [];
-        if (recipePhotos[0]) photos.push([recipePhotos[0], 7, 16, -9, 1.4, 170, 'rgba(255,180,168,0.8)', '']);
-        if (artImg) photos.push([{ src: artImg.getAttribute('src'), cap: 'Art & Gifts' }, 80, 12, 7, 1.1, 190, 'rgba(155,123,255,0.6)', '']);
-        if (recipePhotos[2]) photos.push([recipePhotos[2], 10, 58, 6, 0.9, 150, 'rgba(46,196,166,0.55)', 'hide-sm']);
-        if (recipePhotos[1]) photos.push([recipePhotos[1], 79, 56, -6, 1.3, 160, 'rgba(255,214,120,0.75)', 'hide-sm']);
+        if (recipePhotos[0]) photos.push([recipePhotos[0], 7, 16, -9, 1.4, 170, 'rgba(82,113,255,0.28)', '']);
+        if (artImg) photos.push([{ src: artImg.getAttribute('src'), cap: 'Art & Gifts' }, 80, 12, 7, 1.1, 190, 'rgba(44,62,80,0.18)', '']);
+        if (recipePhotos[2]) photos.push([recipePhotos[2], 10, 58, 6, 0.9, 150, 'rgba(44,62,80,0.18)', 'hide-sm']);
+        if (recipePhotos[1]) photos.push([recipePhotos[1], 79, 56, -6, 1.3, 160, 'rgba(82,113,255,0.28)', 'hide-sm']);
         var layer = document.createElement('div');
         layer.className = 'hero-photos';
         layer.setAttribute('aria-hidden', 'true');
@@ -156,7 +157,7 @@ document.addEventListener('DOMContentLoaded', function () {
             ctx.clearRect(0, 0, size, size);
             var g = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
             g.addColorStop(0, '#ffffff');
-            g.addColorStop(1, '#e3e8ff');
+            g.addColorStop(1, '#e8ecff');
             ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
             ctx.strokeStyle = 'rgba(82,113,255,0.18)'; ctx.lineWidth = 1; ctx.stroke();
             for (var i = 0; i < dots.length; i++) {
@@ -235,7 +236,7 @@ document.addEventListener('DOMContentLoaded', function () {
         jarWrap.className = 'time-jar-wrap';
         var layersHtml = '';
         data.forEach(function (d, i) {
-            layersHtml += '<div class="jar-layer" data-i="' + i + '" style="--c:' + d.color + '"><span class="jl">' + d.pct + '%<small></small></span></div>';
+            layersHtml += '<div class="jar-layer' + '' + '" data-i="' + i + '" style="--c:' + d.color + '"><span class="jl">' + d.pct + '%<small></small></span></div>';
         });
         var bubbles = '';
         for (var b = 0; b < 7; b++) {
@@ -288,7 +289,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var bit = document.createElement('span');
             bit.className = 'confetti-bit';
             bit.style.left = cx + 'px'; bit.style.top = cy + 'px';
-            bit.style.background = palette[i % palette.length];
+            bit.style.background = confettiColors[i % confettiColors.length];
             if (i % 3 === 0) bit.style.borderRadius = '50%';
             document.body.appendChild(bit);
             var ang = (Math.PI * 2 * i) / 18 + Math.random() * 0.4, dist = 50 + Math.random() * 60;
@@ -302,12 +303,6 @@ document.addEventListener('DOMContentLoaded', function () {
     if (wall && loveItems.length) {
         var grid = wall.querySelector('.love-wall-grid');
         var layout = '';
-        // lock each sticker's colours to the item (nth-child would change once grouped into rows)
-        loveItems.forEach(function (li) {
-            var cs = getComputedStyle(li);
-            li.style.setProperty('--bg', cs.getPropertyValue('--bg').trim());
-            li.style.setProperty('--fg', cs.getPropertyValue('--fg').trim());
-        });
         function buildRows() {
             var pattern = window.innerWidth >= 700 ? [3, 4, 3] : [2, 3, 2, 3];
             var key = pattern.join('');
