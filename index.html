@@ -1515,7 +1515,7 @@
         }
         
         .advertisement p {
-            animation: scrollText 20s linear infinite;
+            animation: scrollText 35s linear infinite;
             display: inline-block;
             white-space: nowrap;
             font-weight: 500;
@@ -1541,7 +1541,7 @@
     max-width: 1200px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 30px;
     justify-content: center;
 }
@@ -1591,7 +1591,6 @@
         max-width: 100%;
     }
 }
-Last edited just now
         
         .startup-header {
             padding: 50px;
@@ -1792,9 +1791,14 @@ Last edited just now
                 left: -30px;
             }
         
+            .timeline-event {
+                padding: 22px 20px;
+            }
+        
             .timeline-event::after {
-                left: -20px;
-                width: 20px;
+                left: auto;
+                right: 10px;
+                width: auto;
             }
             
             .work-experience,
@@ -1851,8 +1855,11 @@ Last edited just now
             }
             
             .advertisement {
+                position: relative;
+                margin-top: 40px;
                 font-size: 0.9rem;
-                padding: 10px 0;
+                padding: 12px 16px;
+                line-height: 1.5;
             }
             
             .advertisement p {
@@ -4382,6 +4389,17 @@ blockquote {
     text-align: center;
 }
 
+@media (max-width: 768px) {
+    .nav-links a.mobile-contact-btn {
+        box-sizing: border-box;
+        padding: 12px 20px;
+        color: white;
+    }
+    .nav-links a.mobile-contact-btn::after {
+        display: none;
+    }
+}
+
 /* Media Queries for Mobile Responsiveness */
 @media (max-width: 768px) {
     .navbar {
@@ -4390,9 +4408,13 @@ blockquote {
     
     .mobile-menu-toggle {
         display: block;
+        background: none;
+        border: none;
+        padding: 8px;
     }
     
     .nav-links {
+        display: flex;
         position: fixed;
         top: 0;
         right: -100%;
@@ -4460,6 +4482,331 @@ blockquote {
         visibility: visible;
     }
 }
+
+/* ===== Polish & fixes (Nov 2026) ===== */
+/* My Story: chapter cards */
+.timeline-hint {
+    margin-top: 12px !important;
+    font-size: 0.95rem !important;
+    color: var(--primary) !important;
+    font-weight: 500;
+}
+.timeline-hint i { margin-right: 6px; animation: hintBob 1.6s ease-in-out infinite; display: inline-block; }
+@keyframes hintBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.timeline-sidebar.collapsed .timeline-hint { display: none; }
+
+.timeline-event .event-year {
+    position: absolute;
+    top: 6px;
+    right: 18px;
+    font-size: 4.2rem;
+    font-weight: 800;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(82, 113, 255, 0.16);
+    pointer-events: none;
+    transition: all 0.4s ease;
+    z-index: 0;
+}
+.timeline-event:hover .event-year,
+.timeline-event.active .event-year {
+    -webkit-text-stroke-color: rgba(82, 113, 255, 0.35);
+    transform: translateY(-3px);
+}
+.timeline-event .event-chapter {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 6px;
+    position: relative;
+}
+.timeline-event h3, .timeline-event .event-date, .timeline-event .event-summary { position: relative; z-index: 1; }
+.timeline-event .event-icon { display: inline-block; margin-right: 8px; color: var(--primary); font-size: 0.95em; transition: transform 0.4s ease; }
+.timeline-event:hover .event-icon, .timeline-event.active .event-icon { transform: scale(1.2) rotate(-8deg); }
+.timeline-event::after { content: 'Read chapter →'; }
+.timeline-event:hover { border-color: rgba(82, 113, 255, 0.35); }
+.timeline-event.active {
+    background: linear-gradient(135deg, #ffffff 60%, #f0f4ff) ;
+}
+.timeline-event.reveal { opacity: 0; transform: translateY(24px); }
+.timeline-event.reveal.in-view {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s ease var(--reveal-delay, 0s), transform 0.6s ease var(--reveal-delay, 0s), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.timeline-event.reveal.in-view:hover { transform: translateX(15px); transition-delay: 0s; }
+.timeline-event.reveal.in-view.active { transform: translateX(15px); }
+
+.timeline-sidebar.collapsed .timeline-event .event-year { font-size: 2.4rem; top: 10px; right: 14px; }
+.timeline-sidebar.collapsed .timeline-event h3 { padding-right: 80px; }
+.startup-footer { flex-wrap: wrap; gap: 10px; align-items: center; }
+.startup-status { white-space: nowrap; }
+
+/* Chapter content slides in */
+.event-content.active { animation: chapterIn 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+@keyframes chapterIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+.event-content.active .event-media { animation: chapterIn 0.7s 0.1s both; }
+.event-content.active .event-description { animation: chapterIn 0.7s 0.2s both; }
+.event-content.active .event-highlights,
+.event-content.active .event-impact { animation: chapterIn 0.7s 0.3s both; }
+
+@media (max-width: 768px) {
+    /* Navbar: transform/backdrop-filter made it the containing block for the fixed slide-out menu */
+    .navbar {
+        left: 16px;
+        right: 16px;
+        width: auto;
+        transform: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(255, 255, 255, 0.98);
+    }
+    .timeline-event .event-year { font-size: 3rem; right: 12px; }
+    .timeline-event.reveal.in-view:hover,
+    .timeline-event.reveal.in-view.active { transform: none; }
+    .event-content.active { scroll-margin-top: 100px; }
+    .chapter-nav { flex-wrap: nowrap; }
+}
+@media (max-width: 480px) {
+    /* Floating resume button: icon-only on phones so it doesn't cover content */
+    .resume-download {
+        font-size: 0;
+        padding: 0 !important;
+        width: 50px;
+        height: 50px;
+        justify-content: center;
+        border-radius: 50%;
+        bottom: 20px;
+        right: 16px;
+    }
+    .resume-download i { font-size: 1.2rem; margin: 0; }
+    .back-to-top { bottom: 80px; right: 20px; }
+}
+/* ===== My Journey: storybook effect ===== */
+.timeline-content {
+    position: relative;
+    box-shadow: 0 30px 70px rgba(42, 52, 120, 0.12);
+}
+.timeline-sidebar, .event-content {
+    background-color: #fffdf9;
+}
+/* Left page / right page with a soft spine in the middle */
+.timeline-sidebar.collapsed {
+    box-shadow: inset -24px 0 28px -24px rgba(30, 40, 90, 0.14);
+    border-right: 1px solid rgba(82, 113, 255, 0.10);
+}
+.event-content.active {
+    box-shadow: inset 24px 0 28px -24px rgba(30, 40, 90, 0.14);
+    transform-origin: left center;
+    animation: pageTurn 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+@keyframes pageTurn {
+    0%   { transform: perspective(2200px) rotateY(-80deg); opacity: 0; filter: brightness(0.85); }
+    60%  { opacity: 1; }
+    100% { transform: perspective(2200px) rotateY(0); opacity: 1; filter: none; }
+}
+/* Ribbon bookmark on the open page */
+.event-content::before {
+    top: 0;
+    right: 48px;
+    width: 18px;
+    height: 56px;
+    border-radius: 0;
+    opacity: 1;
+    background: var(--accent);
+    opacity: 0.85 !important;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+    box-shadow: none;
+    z-index: 2;
+}
+.event-content.active::before { animation: ribbonDrop 0.6s 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@keyframes ribbonDrop { from { height: 0; } to { height: 56px; } }
+/* Drop cap on the first paragraph of each chapter */
+.event-content .event-description:first-of-type::first-letter {
+    float: left;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 3.4rem;
+    line-height: 0.9;
+    padding: 4px 10px 0 0;
+    font-weight: 400;
+    color: var(--primary);
+}
+.event-media { box-shadow: 0 12px 30px rgba(30, 40, 90, 0.12); }
+
+/* Chapter cards as stacked pages */
+.timeline-event {
+    background-color: #ffffff;
+    background-image: linear-gradient(90deg, rgba(30, 40, 90, 0.045), rgba(30, 40, 90, 0) 14px);
+    border-radius: 6px 12px 12px 6px;
+    box-shadow: 4px 4px 0 -1px #fff, 4px 4px 0 0 rgba(82, 113, 255, 0.14),
+                0 10px 24px rgba(30, 40, 90, 0.05);
+    transform-origin: left center;
+}
+/* "Read chapter" sits in the flow under the summary (never overlaps) */
+.timeline-event .event-summary::after {
+    content: 'Read chapter \2192';
+    display: block;
+    margin-top: 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--primary);
+    transition: letter-spacing 0.3s ease;
+}
+.timeline-event:hover .event-summary::after { letter-spacing: 1.5px; }
+.timeline-event.active .event-summary::after { content: 'Now reading'; color: var(--accent); }
+/* Dog-eared page corner */
+.timeline-event::after {
+    content: '';
+    position: absolute;
+    left: auto;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    right: -1px;
+    bottom: -1px;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    border-radius: 0 0 12px 0;
+    opacity: 1;
+    background: linear-gradient(315deg, #fffdf9 0 50%, #e8ecff 50% 100%);
+    border-top-left-radius: 4px;
+    transition: width 0.35s ease, height 0.35s ease;
+}
+.timeline-event:hover::after, .timeline-event.active::after { width: 30px; height: 30px; }
+.timeline-event.active {
+    background-color: #fff;
+    background-image: linear-gradient(90deg, rgba(82, 113, 255, 0.07), rgba(82, 113, 255, 0) 18px);
+}
+@media (hover: hover) and (min-width: 769px) {
+    .timeline-event.reveal.in-view:hover {
+        transform: perspective(1200px) rotateY(-4deg) translateX(8px);
+        box-shadow: 4px 4px 0 -1px #fff, 4px 4px 0 0 rgba(82, 113, 255, 0.2),
+                    14px 16px 30px rgba(30, 40, 90, 0.10);
+    }
+}
+/* Timeline dots become small book spines */
+
+
+/* ===== My Journey: scroll progress, lit dots, cursor tilt, chapter nav ===== */
+.timeline-events::before { background: rgba(82, 113, 255, 0.14); }
+.timeline-events::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: calc(var(--journey-progress, 0) * 100%);
+    border-radius: 2px;
+    background: linear-gradient(to bottom, var(--primary), #8f7bff, var(--accent));
+    box-shadow: 0 0 12px rgba(82, 113, 255, 0.45);
+    transition: height 0.15s linear;
+}
+.journey-marker {
+    position: absolute;
+    left: 2px;
+    top: calc(var(--journey-progress, 0) * 100%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--primary);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 6px rgba(82, 113, 255, 0.15), 0 0 18px rgba(82, 113, 255, 0.6);
+    transition: top 0.15s linear;
+    z-index: 3;
+    pointer-events: none;
+}
+.timeline-event { overflow: visible; }
+.timeline-event::before {
+    left: -57px;
+    top: 34px;
+    width: 18px;
+    height: 18px;
+    box-sizing: border-box;
+    border: 3px solid rgba(82, 113, 255, 0.35);
+    background: #fffdf9;
+    animation: none;
+    transition: all 0.4s ease;
+}
+.timeline-event.passed::before {
+    border-color: var(--primary);
+    background: var(--primary);
+    box-shadow: 0 0 0 4px rgba(82, 113, 255, 0.15);
+}
+.timeline-event.active::before {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: 0 0 0 5px rgba(255, 107, 107, 0.18);
+}
+.timeline-event.tilting {
+    background-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(82, 113, 255, 0.07), transparent 65%),
+                      linear-gradient(90deg, rgba(30, 40, 90, 0.045), rgba(30, 40, 90, 0) 14px);
+}
+
+/* Inside an open chapter */
+.event-content.active .event-media img { animation: kenBurns 16s ease-out both; }
+@keyframes kenBurns { from { transform: scale(1.0); } to { transform: scale(1.07); } }
+.event-content.active .highlights-list li { animation: chapterIn 0.5s both; }
+.event-content.active .highlights-list li:nth-child(1) { animation-delay: 0.45s; }
+.event-content.active .highlights-list li:nth-child(2) { animation-delay: 0.55s; }
+.event-content.active .highlights-list li:nth-child(3) { animation-delay: 0.65s; }
+.event-content.active .highlights-list li:nth-child(4) { animation-delay: 0.75s; }
+.event-content.active .impact-stat { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.event-content.active .impact-stat:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(30, 40, 90, 0.08); }
+
+.event-content { scroll-margin-top: 110px; }
+.chapter-nav {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(82, 113, 255, 0.12);
+}
+.chapter-nav button {
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--primary);
+    background: transparent;
+    border: 1px solid rgba(82, 113, 255, 0.25);
+    border-radius: 999px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.chapter-nav button:hover:not(:disabled) { background: var(--primary); color: #fff; border-color: var(--primary); }
+.chapter-nav button:disabled { opacity: 0.35; cursor: default; }
+.chapter-nav .chapter-count {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    color: var(--text-light);
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+@media (max-width: 768px) {
+    .timeline-event::before { left: -37px; }
+    .chapter-nav button { padding: 8px 12px; font-size: 0.85rem; }
+}
+@media (max-width: 400px) {
+    .chapter-nav .chapter-count { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .timeline-event.reveal { opacity: 1; transform: none; }
+    .event-content.active, .event-content.active::before, .event-content.active .event-media img { animation: none !important; }
+    .event-content.active, .event-content.active * { animation: none !important; }
+    .advertisement p { animation: none; white-space: normal; }
+}
     </style>
 </head>
 <body>
@@ -4475,8 +4822,12 @@ blockquote {
             <li><a href="#startups">Startups</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#life-beyond-code">Beyond Code</a></li>
+            <li class="mobile-only"><a href="#contact" class="primary-btn mobile-contact-btn">Let's Chat</a></li>
         </ul>
-        <a href="#contact" class="primary-btn">Let's Chat</a>
+        <a href="#contact" class="primary-btn desktop-only">Let's Chat</a>
+        <button class="mobile-menu-toggle" aria-label="Open menu" type="button">
+            <div class="hamburger-icon"><span></span><span></span><span></span></div>
+        </button>
     </nav>
 
     <!-- Hero Section -->
@@ -4489,7 +4840,7 @@ blockquote {
             </div>
             <div class="stats">
                 <div class="stat-item">
-                    <h3>+100</h3>
+                    <h3>500+</h3>
                     <p>Patients Impacted</p>
                 </div>
                 <div class="stat-item">
@@ -4497,7 +4848,7 @@ blockquote {
                     <p>Health Tech Projects</p>
                 </div>
                 <div class="stat-item">
-                    <h3>3</h3>
+                    <h3>4+</h3>
                     <p>Years of Experience</p>
                 </div>
             </div>
@@ -4505,7 +4856,7 @@ blockquote {
  
            <!-- Advertisement -->
            <div class="advertisement">
-            <p>🚀 Actively looking for full-time AI/ML Engineer, Data Scientist, and Applied Scientist opportunities for Spring 2025! 🚀</p>
+            <p>Now: Forward-Deployed Machine Learning Engineer at Thesis Care (formerly Trovo Health) — building LLM agents, RAG and clinical decision support for 500+ patients • Cornell Tech MS, Health Tech '25 • Open to conversations on AI in healthcare</p>
         </div>
     </header>
     <!-- About Section -->
@@ -4534,36 +4885,47 @@ blockquote {
             <div class="timeline-heading">
                 <h2>My Journey</h2>
                 <p>A story of innovation, learning, and impact in healthcare technology</p>
+                <p class="timeline-hint"><i class="fas fa-hand-pointer"></i> Pick a chapter to read the story</p>
             </div>
             <div class="timeline-events">
                 <div class="timeline-event" data-event="event1">
-                    <h3>The Beginning</h3>
+                    <span class="event-year" aria-hidden="true">2007</span>
+                    <span class="event-chapter">Chapter 01</span>
+                    <h3><i class="fas fa-house event-icon" aria-hidden="true"></i> The Beginning</h3>
                     <div class="event-date">2007 • Merrimack, New Hampshire, USA</div>
                     <p class="event-summary">First steps into healthcare technology and discovering my passion for innovation.</p>
                 </div>
 
                 <div class="timeline-event" data-event="event2">
-                    <h3>Cultural Perspective</h3>
+                    <span class="event-year" aria-hidden="true">2016</span>
+                    <span class="event-chapter">Chapter 02</span>
+                    <h3><i class="fas fa-earth-asia event-icon" aria-hidden="true"></i> Cultural Perspective</h3>
                     <div class="event-date">2016 • Vizag, India</div>
                     <p class="event-summary">Gaining global healthcare insights and understanding diverse medical practices.</p>
                 </div>
 
                 <div class="timeline-event" data-event="event3">
-                    <h3>AI Innovation</h3>
+                    <span class="event-year" aria-hidden="true">2021</span>
+                    <span class="event-chapter">Chapter 03</span>
+                    <h3><i class="fas fa-lightbulb event-icon" aria-hidden="true"></i> AI Innovation</h3>
                     <div class="event-date">2021 • Las Vegas, USA</div>
                     <p class="event-summary">Diving deep into AI and its transformative potential in healthcare.</p>
                 </div>
 
                 <div class="timeline-event" data-event="event4">
-                    <h3>Clinical Integration</h3>
+                    <span class="event-year" aria-hidden="true">2022</span>
+                    <span class="event-chapter">Chapter 04</span>
+                    <h3><i class="fas fa-microscope event-icon" aria-hidden="true"></i> Clinical Integration</h3>
                     <div class="event-date">2022 • Rochester, MN, USA</div>
                     <p class="event-summary">Bridging the gap between AI technology and clinical practice.</p>
                 </div>
 
                 <div class="timeline-event" data-event="event5">
-                    <h3>Healthcare Revolution</h3>
-                    <div class="event-date">2023 • New York, USA</div>
-                    <p class="event-summary">Leading innovation in healthcare AI and patient care optimization.</p>
+                    <span class="event-year" aria-hidden="true">2023</span>
+                    <span class="event-chapter">Chapter 05</span>
+                    <h3><i class="fas fa-city event-icon" aria-hidden="true"></i> Cornell Tech → Thesis Care</h3>
+                    <div class="event-date">2023 – Today • New York, USA</div>
+                    <p class="event-summary">A dual master's in Health Tech, then shipping clinical AI as a forward-deployed ML engineer.</p>
                 </div>
             </div>
         </div>
@@ -4578,7 +4940,7 @@ blockquote {
             </div>
 
             <div class="event-media">
-                <img src="images/nh.png" alt="New Hampshire Experience">
+                <img src="images/nh.png" alt="Merrimack, New Hampshire">
             </div>
 
             <p class="event-description">
@@ -4605,7 +4967,7 @@ My first glimpse of health technology came through Rufus, the JDRF teddy bear, w
         </div>
         <div class="event-content" id="event2">
             <div class="event-content-header">
-                <h2>Cultural</h2>
+                <h2>Cultural Perspective</h2>
                 <div class="location">
                     <i class="fas fa-map-marker-alt"></i>
                     Visakhapatnam, India
@@ -4613,7 +4975,7 @@ My first glimpse of health technology came through Rufus, the JDRF teddy bear, w
             </div>
 
             <div class="event-media">
-                <img src="images/vizag.png" alt="New Hampshire Experience">
+                <img src="images/vizag.png" alt="Visakhapatnam, India">
             </div>
 
             <p class="event-description">
@@ -4657,7 +5019,7 @@ My first glimpse of health technology came through Rufus, the JDRF teddy bear, w
             </div>
 
             <div class="event-media">
-                <img src="images/vegas.png" alt="New Hampshire Experience">
+                <img src="images/vegas.png" alt="Las Vegas">
             </div>
 
             <p class="event-description">
@@ -4679,7 +5041,7 @@ My first glimpse of health technology came through Rufus, the JDRF teddy bear, w
             </div>
 
             <div class="event-media">
-                <img src="images/mayo.png" alt="New Hampshire Experience">
+                <img src="images/mayo.png" alt="Mayo Clinic, Rochester">
             </div>
 
             <p class="event-description">
@@ -4694,7 +5056,7 @@ This experience expanded my focus beyond diabetes, highlighting the need for AI-
         </div>
         <div class="event-content" id="event5">
             <div class="event-content-header">
-                <h2>Healthcare Revolution</h2>
+                <h2>Cornell Tech → Thesis Care</h2>
                 <div class="location">
                     <i class="fas fa-map-marker-alt"></i>
                     New York, NY, USA
@@ -4702,18 +5064,28 @@ This experience expanded my focus beyond diabetes, highlighting the need for AI-
             </div>
 
             <div class="event-media">
-                <img src="images/newyork.png" alt="New Hampshire Experience">
+                <img src="images/newyork.png" alt="New York City and Cornell Tech">
             </div>
 
             <p class="event-description">
-                At Cornell Tech, I’ve had the opportunity to explore the many pillars of health tech, extending beyond AI and machine learning into medical devices, digital therapeutics, clinical operations, and health policy. Each experience has shaped my understanding of how technology can transform healthcare from multiple angles.
-
-                I’ve worked with Quest Diagnostics, GE Healthcare, and Johnson & Johnson, applying predictive analytics, diagnostics, and AI-powered solutions to improve patient outcomes. At Weill Cornell Medicine, I contributed to the Donor AI project, optimizing organ donation systems with AI, and worked on AI-driven emergency medicine services, enhancing response times and triage efficiency. Alongside this, I'm Building Juggl, a startup focused on balancing work productivity and well-being, tackling mental health challenges through AI-driven insights.
-                
-                Being part of these different facets of health tech has given me a holistic view of the industry, from research and development to real-world clinical applications and startup innovation. Here I am today, doing a master's in Health tech from Cornell, pushing boundaries at the intersection of AI, clinical care, and healthcare innovation—excited to see where my story takes me next..
+                At Cornell Tech, I explored the many pillars of health tech, extending beyond AI and machine learning into medical devices, digital therapeutics, clinical operations, and health policy, and graduated from the Jacobs Technion-Cornell dual master's program (Health Tech concentration) as a Merit Scholar with a 4.0 GPA.
+            </p>
+            <p class="event-description">
+                Along the way I worked with Quest Diagnostics, GE HealthCare, and Johnson &amp; Johnson, built heart donor-recipient matching models at Weill Cornell Medicine's Sabuncu Lab, and co-founded Juggl, an agentic AI for burnout prevention.
+            </p>
+            <p class="event-description">
+                Today I'm a forward-deployed Machine Learning Engineer at Thesis Care (formerly Trovo Health), embedding with clinicians, nurses, and operations teams to ship LLM agents, RAG systems, and clinical decision support that are used every day. I'm still pushing at the intersection of AI, clinical care, and healthcare innovation, and I'm excited to see where my story goes next.
             </p>
 
-
+            <div class="event-highlights">
+                <h3>Key Highlights</h3>
+                <ul class="highlights-list">
+                    <li>Cornell Tech dual MS, Health Tech: Merit Scholar, 4.0 GPA (May 2025)</li>
+                    <li>Took four ML and RPA products from problem to adoption at Thesis Care, cutting manual review time 30%</li>
+                    <li>Built a conversational recall agent for nurses that helped lift recall conversion by 20%</li>
+                    <li>Lead a 3-5 person data science pod and built the team's LLM evaluation framework</li>
+                </ul>
+            </div>
 
             <div class="event-impact">
                 <div class="impact-stat">
@@ -4721,7 +5093,7 @@ This experience expanded my focus beyond diabetes, highlighting the need for AI-
                     <p>Projects</p>
                 </div>
                 <div class="impact-stat">
-                    <h4>350+</h4>
+                    <h4>500+</h4>
                     <p>Patients</p>
                 </div>
                 <div class="impact-stat">
@@ -4748,26 +5120,29 @@ This experience expanded my focus beyond diabetes, highlighting the need for AI-
 <!-- Trovo Health -->
 <div class="company-card">
     <div class="company-logo">
-        <img src="images/trovohealth_logo.jpeg" alt="Trovo Health Logo" width="125" height="125" loading="lazy">
+        <img src="images/trovohealth_logo.jpeg" alt="Thesis Care (formerly Trovo Health) Logo" width="125" height="125" loading="lazy">
     </div>
     <div class="company-info">
         <div class="company-header">
             <div class="company-title">
-                <h3>Trovo Health</h3>
-                <div class="role">Machine Learning Engineer</div>
+                <h3>Thesis Care <span style="font-weight:400;font-size:0.8em;">(formerly Trovo Health)</span></h3>
+                <div class="role">Machine Learning Engineer (Forward-Deployed)</div>
             </div>
-            <div class="duration">June 2025 - Present</div>
+            <div class="duration">Jun 2025 - Present</div>
         </div>
         <p class="company-description">
-            Building scalable machine learning infrastructure and deploying AI models for healthcare applications. Developing end-to-end ML pipelines, optimizing model performance, and implementing production-ready solutions for clinical decision support and patient care optimization.
+            Embedding with clinicians, nurses, and operations to take four ML and RPA products from problem to adoption, cutting manual review time 30%. Building RAG-based LLM and context engineering systems for chronic care decision support across 500+ patients, a conversational recall agent for nurses (+20% recall conversion), and the end-to-end LLM evaluation framework. Leading a 3-5 person data science pod.
         </p>
         <div class="tech-stack">
-            <span class="tech-tag">Python</span>
-            <span class="tech-tag">Machine Learning</span>
-            <span class="tech-tag">Healthcare Analytics</span>
-            <span class="tech-tag">Predictive Modeling</span>
-            <span class="tech-tag">Data Science and Engineering</span>
-            <span class="tech-tag">AI/ML</span>
+            <span class="tech-tag">LLM Agents</span>
+            <span class="tech-tag">RAG</span>
+            <span class="tech-tag">Context Engineering</span>
+            <span class="tech-tag">LLM Evals</span>
+            <span class="tech-tag">HL7/FHIR</span>
+            <span class="tech-tag">Epic / Athena</span>
+            <span class="tech-tag">Databricks</span>
+            <span class="tech-tag">Snowflake</span>
+            <span class="tech-tag">MCP</span>
         </div>
     </div>
 </div>
@@ -4781,12 +5156,12 @@ This experience expanded my focus beyond diabetes, highlighting the need for AI-
         <div class="company-header">
             <div class="company-title">
                 <h3>Quest Diagnostics</h3>
-                <div class="role">Data Scientist</div>
+                <div class="role">Data Scientist (Part-Time)</div>
             </div>
-            <div class="duration">Sept 2024 - Jan 2025</div>
+            <div class="duration">Sep 2024 - Sep 2026</div>
         </div>
         <p class="company-description">
-            Developing predictive models for healthcare risk analysis and creating data pipelines for medical datasets. Building cloud-based AI solutions to transform laboratory data into actionable clinical insights.
+            Built a multimodal cancer digital twin combining somatic mutations and gene expression with longitudinal labs. Developed survival analysis and neural ODE time-series models for diabetes risk (+15% accuracy), and clinical trial matching pipelines for outreach to 10,000+ patients.
         </p>
         <div class="tech-stack">
             <span class="tech-tag">Python</span>
@@ -4808,12 +5183,12 @@ This experience expanded my focus beyond diabetes, highlighting the need for AI-
         <div class="company-header">
             <div class="company-title">
                 <h3>Weill Cornell Medicine</h3>
-                <div class="role">Machine Learning Researcher</div>
+                <div class="role">Machine Learning Research Intern, Sabuncu Lab</div>
             </div>
-            <div class="duration">Sept 2023 - Present</div>
+            <div class="duration">Sep 2023 - Mar 2025</div>
         </div>
         <p class="company-description">
-            Developing AI-driven medical imaging solutions to improve heart donor-recipient matching. Integrating natural language processing for clinical text analysis and designing real-time medical image processing pipelines.
+            Developed computer vision and deep learning models to improve heart donor-recipient matching and clinical MRI report analysis, enhancing diagnostic accuracy by 10%. Built a DICOM preprocessing pipeline for 50,000+ images, cutting preprocessing time by 20%.
         </p>
         <div class="tech-stack">
             <span class="tech-tag">PyTorch</span>
@@ -4834,12 +5209,12 @@ This experience expanded my focus beyond diabetes, highlighting the need for AI-
         <div class="company-header">
             <div class="company-title">
                 <h3>GE Healthcare</h3>
-                <div class="role">EEDP Software Intern</div>
+                <div class="role">EEDP Software Co-op</div>
             </div>
             <div class="duration">May 2024 - Aug 2024</div>
         </div>
         <p class="company-description">
-            Optimized cloud resources for GE's Portrait mobile platform using modern financial operations methodologies. Created automated analysis dashboards that improved operational efficiency by 15%.
+            Optimized cloud usage for GE HealthCare's Portrait mobile platform with FinOps/DevOps techniques, cutting cloud costs by 20%. Automated trend dashboards in Jenkins CI/CD and improved cross-functional efficiency by 15%.
         </p>
         <div class="tech-stack">
             <span class="tech-tag">DevOps</span>
@@ -4867,7 +5242,7 @@ This experience expanded my focus beyond diabetes, highlighting the need for AI-
             <div class="duration">Jan 2024 - May 2024</div>
         </div>
         <p class="company-description">
-            Built a multimodal AI system that transformed complex healthcare claims and pharmaceutical data into compelling data stories. Created automated narrative generation that improved decision-making and enhanced Salesforce outputs by 25%.
+            Developed a multimodal GenAI LLM that automated insight extraction and narrative generation across 5 therapeutic areas, cutting analysis time by 25%. Built AWS S3/SageMaker pipelines and applied MLOps with Dataiku to improve Salesforce recommendation acceptance by 15%.
         </p>
         <div class="tech-stack">
             <span class="tech-tag">GenAI</span>
@@ -4888,12 +5263,12 @@ This experience expanded my focus beyond diabetes, highlighting the need for AI-
         <div class="company-header">
             <div class="company-title">
                 <h3>Mayo Clinic</h3>
-                <div class="role">Biostatistics and Machine Learning Intern</div>
+                <div class="role">Biostatistics and Machine Learning Intern, Kalari Lab</div>
             </div>
-            <div class="duration">March 2023 - Jan 2024</div>
+            <div class="duration">Mar 2023 - Jan 2024</div>
         </div>
         <p class="company-description">
-            Developed AI systems for early detection of Alzheimer's disease, diabetes complications, and breast cancer. Combined medical imaging with patient data to improve diagnostic accuracy by 4%, helping patients receive earlier treatment.
+            Investigated the genetic link between Alzheimer's disease and type 2 diabetes with multimodal deep learning models fusing APOE ε4 / TCF7L2 variants and glycemic biomarkers across 1,000+ samples (ADNI, UK Biobank). Extended the pipeline to breast cancer (TCGA), improving accuracy by 4%.
         </p>      
         <div class="tech-stack">
             <span class="tech-tag">PyTorch</span>
@@ -4919,7 +5294,7 @@ This experience expanded my focus beyond diabetes, highlighting the need for AI-
                 <h3>Shibnobi Software</h3>
                 <div class="role">Technology Developer</div>
             </div>
-            <div class="duration">August 2022 - Jan 2024</div>
+            <div class="duration">Aug 2022 - Jan 2024</div>
         </div>
         <p class="company-description">
             Developed cross-platform applications for multiple projects, implementing gaming-based predictive analytics and user engagement tools. Created data visualization dashboards and language models to enhance content recommendations.
@@ -4969,7 +5344,7 @@ This experience expanded my focus beyond diabetes, highlighting the need for AI-
             <div class="project-card">
                 <div class="project-image" style="background-image: url('images/istockphoto-467463476-612x612.jpg')"></div>
                 <div class="project-content">
-                    <h3>Clinicial Fact Checker</h3>
+                    <h3>Clinical Fact Checker</h3>
                     <p>AI-driven system that verifies medical claims against trusted sources to ensure accuracy in clinical documentation.</p>
                     <div class="project-links">
                         <a href="https://docs.google.com/presentation/d/10_j8g1AYUCXguO5Bv76W65YkgLQidaH2xSe2-FZFxRg/edit#slide=id.g31b576ab14f_1_75" class="project-link demo">
@@ -5167,7 +5542,7 @@ This experience expanded my focus beyond diabetes, highlighting the need for AI-
     </a>
     
 
-    <a href="Harshini_Donepudi_3:19:2025.pdf" download class="resume-download">
+    <a href="Harshini_Donepudi_Resume.pdf" download class="resume-download">
         <i class="fas fa-file-download"></i>
         Download Resume
     </a>
@@ -5192,11 +5567,12 @@ This experience expanded my focus beyond diabetes, highlighting the need for AI-
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        const privateBadges = document.querySelectorAll('.private-badge');
+        const infoButtons = document.querySelectorAll('.info-btn');
         
-        privateBadges.forEach(badge => {
+        infoButtons.forEach(badge => {
             // Handle click for mobile devices
             badge.addEventListener('click', function(e) {
+                e.preventDefault(); // href="#" would jump to top
                 e.stopPropagation(); // Prevent event from bubbling
                 const tooltip = this.querySelector('.contact-tooltip');
                 
@@ -5235,6 +5611,22 @@ This experience expanded my focus beyond diabetes, highlighting the need for AI-
         });
     });
 document.addEventListener('DOMContentLoaded', () => {
+    // Staggered reveal of timeline chapters
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.timeline-event').forEach((el, i) => {
+        el.style.setProperty('--reveal-delay', (i * 0.08) + 's');
+        el.classList.add('reveal');
+        revealObserver.observe(el);
+    });
+});
+document.addEventListener('DOMContentLoaded', () => {
     const timelineEvents = document.querySelectorAll('.timeline-event');
     const timelineSidebar = document.querySelector('.timeline-sidebar');
     
@@ -5258,6 +5650,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const eventId = event.dataset.event;
                 const eventContent = document.getElementById(eventId);
                 eventContent.classList.add('active');
+                if (window.innerWidth <= 768) {
+                    eventContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
             }, 300);
         });
     });
@@ -5294,11 +5689,43 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     
     <div class="startups-grid">
+        <!-- Prep'd -->
+        <div class="startup-card">
+            <div class="startup-header">
+                <div class="startup-logo">
+                    <img src="images/prepd-logo.png" alt="Prep'd Logo">
+                </div>
+                <div class="startup-title">
+                    <h3>Prep'd</h3>
+                    <p>Founded 2026</p>
+                </div>
+            </div>
+            <div class="startup-content">
+                <p class="startup-description">
+                    Personalized GenAI nutrition that turns your sleep, recovery, and glucose data (Apple Health, WHOOP, Oura), labs, and dietary needs into safe, N-of-1 meal plans, with every recipe checked by a fail-closed safety layer.
+                </p>
+                <div class="startup-metrics">
+                    <div class="startup-metric">
+                        <h4>3</h4>
+                        <p>Wearable Integrations</p>
+                    </div>
+                    <div class="startup-metric">
+                        <h4>3</h4>
+                        <p>Team Size</p>
+                    </div>
+                </div>
+                <div class="startup-footer">
+                    <span class="startup-status status-active">Active</span>
+                    <a href="https://prepd.food" target="_blank" rel="noopener" class="startup-link">Visit prepd.food <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
         <!-- Startup 1 -->
         <div class="startup-card">
             <div class="startup-header">
                 <div class="startup-logo">
-                    <img src="images/InsuloCarb.png" alt="HealthAI Logo">
+                    <img src="images/InsuloCarb.png" alt="Insulocarb Logo">
                 </div>
                 <div class="startup-title">
                     <h3>Insulocarb</h3>
@@ -5991,38 +6418,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
         
 
-            // Smooth Scroll
+            // Smooth Scroll (skip bare "#" links such as the logo / back-to-top)
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    const target = document.querySelector(href);
+                    if (!target) return;
                     e.preventDefault();
-                    document.querySelector(this.getAttribute('href')).scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                });
-            });
-
-            // Form Handling
-            document.addEventListener('DOMContentLoaded', () => {
-                const contactForm = document.getElementById('contact-form');
-                const submitBtn = contactForm.querySelector('.submit-btn');
-            
-                contactForm.addEventListener('submit', (e) => {
-                    // Don't prevent default as we want the form to actually submit
-                    submitBtn.innerHTML = 'Sending...';
-                    submitBtn.disabled = true;
-            
-                    // Re-enable button after 5 seconds in case of slow connection
-                    setTimeout(() => {
-                        submitBtn.innerHTML = 'Send Message';
-                        submitBtn.disabled = false;
-                    }, 5000);
+                    target.scrollIntoView({ behavior: 'smooth' });
                 });
             });
 
             // Typewriter Effect
             const typewriterElement = document.getElementById('typewriter');
             const typewriterText = [
-                'AI Consultant',
+                'Machine Learning Engineer',
+                'Forward-Deployed Engineer',
                 'Data Scientist',
                 'Health Innovator',
                 'Revolutionizing Healthcare with AI',
@@ -6059,66 +6471,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </script>
 
 
-    <script>
-        
-            document.addEventListener('DOMContentLoaded', () => {
-                const timelineEvents = document.querySelectorAll('.timeline-event');
-                const timelineSidebar = document.querySelector('.timeline-sidebar');
-                
-                timelineEvents.forEach(event => {
-                    event.addEventListener('click', () => {
-                        // First show full timeline
-                        timelineSidebar.style.width = '100%';
-                        
-                        // After a short delay, collapse sidebar and show event
-                        setTimeout(() => {
-                            timelineSidebar.classList.add('collapsed');
-                            
-                            // Hide all event details
-                            document.querySelectorAll('.event-details').forEach(content => {
-                                content.classList.remove('active');
-                            });
-                            
-                            // Show selected event details
-                            const eventId = event.dataset.event;
-                            const eventContent = document.getElementById(eventId);
-                            eventContent.classList.add('active');
-                        }, 300);
-                    });
-                });
-            });
-    
 
-            
-            // Smooth Scroll
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    document.querySelector(this.getAttribute('href')).scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                });
-            });
-            document.addEventListener('DOMContentLoaded', () => {
-                const urlParams = new URLSearchParams(window.location.hash.split('?')[1]);
-                if (urlParams.get('success') === 'true') {
-                    showSuccessPopup();
-                    // Remove success parameter from URL
-                    window.history.replaceState({}, document.title, window.location.pathname);
-                }
-            });
-            
-            function showSuccessPopup() {
-                const popup = document.getElementById('success-popup');
-                popup.style.display = 'flex';
-            }
-            
-            function closeSuccessPopup() {
-                const popup = document.getElementById('success-popup');
-                popup.style.display = 'none';
-            }
-       
-    </script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // Tab functionality
@@ -6386,7 +6739,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Close menu when clicking a link
             navLinks.querySelectorAll('a').forEach(link => {
                 link.addEventListener('click', () => {
-                    toggleMenu();
+                    if (navLinks.classList.contains('active')) toggleMenu();
                 });
             });
             
@@ -6398,5 +6751,80 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const eventsWrap = document.querySelector('.timeline-events');
+    const cards = Array.from(document.querySelectorAll('.timeline-event'));
+    if (!eventsWrap || !cards.length) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Scroll-driven progress line + marker; dots light up as the marker passes
+    const marker = document.createElement('span');
+    marker.className = 'journey-marker';
+    eventsWrap.appendChild(marker);
+    let ticking = false;
+    function updateProgress() {
+        ticking = false;
+        const rect = eventsWrap.getBoundingClientRect();
+        const tip = window.innerHeight * 0.55;
+        const p = Math.min(1, Math.max(0, (tip - rect.top) / rect.height));
+        eventsWrap.style.setProperty('--journey-progress', p.toFixed(4));
+        const tipY = rect.top + p * rect.height;
+        cards.forEach(card => {
+            card.classList.toggle('passed', card.getBoundingClientRect().top + 40 <= tipY);
+        });
+    }
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(updateProgress); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    updateProgress();
+
+    // Subtle cursor tilt + spotlight on chapter cards (desktop pointers only)
+    if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        cards.forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const r = card.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width;
+                const y = (e.clientY - r.top) / r.height;
+                card.classList.add('tilting');
+                card.style.setProperty('--mx', (x * 100) + '%');
+                card.style.setProperty('--my', (y * 100) + '%');
+                card.style.transition = 'transform 0.15s ease-out, box-shadow 0.3s ease, border-color 0.3s ease';
+                card.style.transform = `perspective(1000px) rotateX(${((0.5 - y) * 5).toFixed(2)}deg) rotateY(${((x - 0.5) * 6).toFixed(2)}deg) translateX(8px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('tilting');
+                card.style.transform = '';
+                card.style.transition = '';
+            });
+        });
+    }
+
+    // Previous / next chapter navigation inside each open chapter
+    const total = cards.length;
+    cards.forEach((card, i) => {
+        const content = document.getElementById(card.dataset.event);
+        if (!content) return;
+        const nav = document.createElement('div');
+        nav.className = 'chapter-nav';
+        nav.innerHTML =
+            '<button type="button" class="chapter-prev"' + (i === 0 ? ' disabled' : '') + '>&larr; Previous</button>' +
+            '<span class="chapter-count">Chapter ' + (i + 1) + ' of ' + total + '</span>' +
+            '<button type="button" class="chapter-next"' + (i === total - 1 ? ' disabled' : '') + '>Next &rarr;</button>';
+        content.appendChild(nav);
+        const go = target => {
+            if (!target) return;
+            target.click();
+            setTimeout(() => {
+                const c = document.getElementById(target.dataset.event);
+                if (c && c.getBoundingClientRect().top < 0) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 350);
+        };
+        nav.querySelector('.chapter-prev').addEventListener('click', () => go(cards[i - 1]));
+        nav.querySelector('.chapter-next').addEventListener('click', () => go(cards[i + 1]));
+    });
+});
+</script>
 </body>
 </html>
