@@ -211,6 +211,16 @@ document.addEventListener('DOMContentLoaded', function () {
     loveItems.forEach(function (li) { li.addEventListener('click', function () { burst(li); }); });
     if (wall && loveItems.length) {
         var grid = wall.querySelector('.love-wall-grid');
+        // soft tints of the battery colours, icon in the stronger shade
+        var hexTints = [
+            ['#e8ecff', '#5271ff'], ['#ffe6e6', '#ff6b6b'], ['#fff1dc', '#e8962a'],
+            ['#dff6f0', '#21a88a'], ['#eee8ff', '#8466e8']
+        ];
+        loveItems.forEach(function (li, i) {
+            var t = hexTints[i % hexTints.length];
+            li.style.setProperty('--bg', t[0]);
+            li.style.setProperty('--fg', t[1]);
+        });
         var layout = '';
         function buildRows() {
             var pattern = window.innerWidth >= 700 ? [3, 4, 3] : [2, 3, 2, 3];

@@ -2984,3 +2984,7 @@ blockquote {
     .battery-fill { transition: none; }
     .battery-row.on .battery-fill, .battery-row.on .battery-bolt { animation: none !important; }
 }
+
+/* I Also Love: hexagons use their own tint for the highlight too */
+.love-wall .love-wall-grid .love-item.lit::after,
+.love-wall .love-wall-grid .love-item.picked::after { background: var(--fg); }
