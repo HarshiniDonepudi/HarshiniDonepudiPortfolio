@@ -4492,6 +4492,22 @@ blockquote {
     }
 }
 
+
+/* Nav wordmark */
+.logo { display: inline-flex; align-items: center; gap: 10px; color: #1f2a44; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
+.logo-mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #5271ff, #9b7bff);
+    color: #fff; font-size: 1.05rem; font-weight: 700;
+    box-shadow: 0 6px 14px rgba(82, 113, 255, 0.3);
+    transform: rotate(-6deg);
+    transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.logo:hover .logo-mark { transform: rotate(0deg) scale(1.06); }
+.logo-name { color: #1f2a44; }
+.logo-dot { color: #ff6b6b; }
+
 /* ===== Polish & fixes (Nov 2026) ===== */
 /* My Story: chapter cards */
 .timeline-hint {
@@ -4820,7 +4836,7 @@ blockquote {
     <!-- Navbar -->
 
     <nav class="navbar">
-        <a href="#" class="logo">Harshini.</a>
+        <a href="#" class="logo" aria-label="Harshini, home"><span class="logo-mark" aria-hidden="true">H</span><span class="logo-name">Harshini<span class="logo-dot">.</span></span></a>
         <ul class="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#journey">My Story</a></li>

@@ -333,8 +333,17 @@ document.addEventListener('DOMContentLoaded', function() {
                 if(entry.isIntersecting) {
                     loveItems.forEach(item => {
                         item.style.opacity = '1';
-                        item.style.transform = 'translateY(0)';
+                        item.style.transform = 'rotate(var(--tilt, 0deg))';
                     });
+                    // Hand control back to the stylesheet once the entrance is done (hover, tilt)
+                    setTimeout(() => {
+                        loveWall.classList.add('in');
+                        loveItems.forEach(item => {
+                            item.style.transition = '';
+                            item.style.transform = '';
+                        });
+                    }, 900);
+                    loveWallObserver.disconnect();
                 }
             });
         }, { threshold: 0.2 });
