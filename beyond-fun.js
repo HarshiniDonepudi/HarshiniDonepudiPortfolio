@@ -3,7 +3,7 @@
 document.addEventListener('DOMContentLoaded', function () {
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var finePointer = window.matchMedia('(pointer: fine)').matches;
-    var palette = ['#5271ff', '#ff6b6b', '#b39ddb', '#2c3e50', '#97a8ff']; // the page's own colours (last = lighter tint of the page blue)
+    var palette = ['#5271ff', '#ff6b6b', '#ffb547', '#2ec4a6', '#9b7bff']; // How I Spend My Time layers
     var confettiColors = ['#5271ff', '#ff6b6b', '#b39ddb', '#2c3e50', '#e8ecff'];
 
     /* ---------- Cooking: steam over the desserts ---------- */
