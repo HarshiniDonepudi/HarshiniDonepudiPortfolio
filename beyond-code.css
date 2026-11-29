@@ -2921,3 +2921,4 @@ blockquote {
 @media (max-width: 768px) {
     .beyond-code-hero { min-height: 460px; padding-bottom: 50px; }
 }
+.beyond-code-hero .beyond-subtitle { font-weight: 500; color: #2c3e50; opacity: 0.85; }
