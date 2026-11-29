@@ -2989,3 +2989,5 @@ blockquote {
 .love-wall .love-wall-grid .love-item.lit::after,
 .love-wall .love-wall-grid .love-item.picked::after { background: var(--fg); }
 .fun-globe-wrap .globe-hint { font-family: 'Caveat', cursive; font-size: 1.3rem; color: var(--text-light); margin-top: 2px; }
+
+.initiatives-grid .initiative-wide { grid-column: 1 / -1; }
