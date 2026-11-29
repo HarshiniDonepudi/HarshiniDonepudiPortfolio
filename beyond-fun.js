@@ -1,5 +1,5 @@
 // Life Beyond Code: playful interactions
-// cooking steam, dotted globe, layered time jar, sticker sheet
+// cooking steam, dotted globe, time batteries, hexagon wall
 document.addEventListener('DOMContentLoaded', function () {
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var finePointer = window.matchMedia('(pointer: fine)').matches;
@@ -154,60 +154,59 @@ document.addEventListener('DOMContentLoaded', function () {
         requestAnimationFrame(draw);
     }
 
-    /* ---------- How I Spend My Time: a jar that fills in layers ---------- */
+    /* ---------- How I Spend My Time: batteries that charge up ---------- */
     var wheelBox = document.querySelector('.balance-wheel-container');
     var segs = Array.prototype.slice.call(document.querySelectorAll('.wheel-segment'));
     if (wheelBox && segs.length) {
         var legendItems = Array.prototype.slice.call(document.querySelectorAll('.legend-item'));
+        var iconFor = { Coding: 'fa-laptop-code', Adventures: 'fa-compass', Cooking: 'fa-utensils', Learning: 'fa-book-open', Creating: 'fa-palette' };
         var data = segs.map(function (s, i) {
-            return { name: s.dataset.category, pct: parseFloat(s.style.getPropertyValue('--percentage')), color: palette[i % palette.length] };
+            var name = s.dataset.category;
+            var full = legendItems[i] ? legendItems[i].querySelector('.legend-text').textContent.trim() : name;
+            return { name: name, full: full, pct: parseFloat(s.style.getPropertyValue('--percentage')), color: palette[i % palette.length], icon: iconFor[name] || 'fa-star' };
         });
-        legendItems.forEach(function (li, i) { var c = li.querySelector('.legend-color'); if (c && data[i]) c.style.background = data[i].color; });
-        var jarWrap = document.createElement('div');
-        jarWrap.className = 'time-jar-wrap';
-        var layersHtml = '';
+        var maxPct = Math.max.apply(null, data.map(function (d) { return d.pct; }));
+        var box = document.createElement('div');
+        box.className = 'battery-list';
         data.forEach(function (d, i) {
-            layersHtml += '<div class="jar-layer' + '' + '" data-i="' + i + '" style="--c:' + d.color + '"><span class="jl">' + d.pct + '%<small></small></span></div>';
+            var row = document.createElement('div');
+            row.className = 'battery-row';
+            row.style.setProperty('--c', d.color);
+            row.style.setProperty('--fill', (d.pct / maxPct * 92).toFixed(1) + '%');
+            row.style.setProperty('--delay', (i * 0.25) + 's');
+            row.innerHTML =
+                '<div class="battery-label"><span class="battery-icon"><i class="fas ' + d.icon + '" aria-hidden="true"></i></span><span class="battery-name"></span></div>' +
+                '<div class="battery" aria-hidden="true"><div class="battery-fill"></div><i class="fas fa-bolt battery-bolt"></i></div>' +
+                '<div class="battery-pct"><span class="num">0</span>%</div>';
+            row.querySelector('.battery-name').textContent = d.full;
+            row.setAttribute('aria-label', d.full + ': ' + d.pct + '%');
+            row.setAttribute('role', 'img');
+            box.appendChild(row);
         });
-        var bubbles = '';
-        for (var b = 0; b < 7; b++) {
-            var sz = 6 + (b * 5) % 12;
-            bubbles += '<span class="bubble" style="left:' + (14 + b * 11) + '%;width:' + sz + 'px;height:' + sz + 'px;--d:' + (4 + b % 3) + 's;--dl:' + (-b * 0.9) + 's;--sx:' + (b % 2 ? 10 : -8) + 'px"></span>';
-        }
-        jarWrap.innerHTML = '<div class="jar-lid"></div><div class="jar-neck"></div>' +
-            '<div class="time-jar" role="img" aria-label="Jar of how I spend my time"><div class="jar-fill">' + layersHtml + '</div>' + bubbles + '</div>' +
-            '<div class="jar-caption">one jar, one balanced week</div>';
-        wheelBox.appendChild(jarWrap);
-        var jar = jarWrap.querySelector('.time-jar');
-        var layers = Array.prototype.slice.call(jarWrap.querySelectorAll('.jar-layer'));
-        layers.forEach(function (l, i) { l.querySelector('small').textContent = data[i].name; });
-        function focus(i) {
-            jar.classList.toggle('dim', i !== null);
-            layers.forEach(function (l, j) { l.classList.toggle('on', j === i); });
-            legendItems.forEach(function (l, j) { l.classList.toggle('on', j === i); });
-        }
-        layers.forEach(function (l, i) {
-            l.addEventListener('mouseenter', function () { focus(i); });
-            l.addEventListener('mouseleave', function () { focus(null); });
-            l.addEventListener('click', function () { focus(l.classList.contains('on') ? null : i); });
-        });
-        legendItems.forEach(function (l, i) {
-            l.addEventListener('mouseenter', function () { focus(i); });
-            l.addEventListener('mouseleave', function () { focus(null); });
-            l.addEventListener('click', function () { focus(l.classList.contains('on') ? null : i); });
-        });
-        var poured = false;
-        var jio = new IntersectionObserver(function (entries) {
+        wheelBox.appendChild(box);
+        var rows = Array.prototype.slice.call(box.querySelectorAll('.battery-row'));
+        var charged = false;
+        var bio = new IntersectionObserver(function (entries) {
             entries.forEach(function (en) {
-                if (en.isIntersecting && !poured) {
-                    poured = true;
-                    layers.forEach(function (l, i) {
-                        setTimeout(function () { l.style.height = data[i].pct + '%'; l.classList.add('filled'); }, reduceMotion ? 0 : 200 + i * 450);
-                    });
-                }
+                if (!en.isIntersecting || charged) return;
+                charged = true;
+                box.classList.add('charging');
+                rows.forEach(function (row, i) {
+                    var num = row.querySelector('.num'), target = data[i].pct;
+                    var start = null, delay = reduceMotion ? 0 : i * 250, dur = reduceMotion ? 1 : 1400;
+                    setTimeout(function () {
+                        row.classList.add('on');
+                        (function step(t) {
+                            if (start === null) start = t;
+                            var k = Math.min(1, (t - start) / dur);
+                            num.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
+                            if (k < 1) requestAnimationFrame(step); else row.classList.add('done');
+                        })(performance.now());
+                    }, delay);
+                });
             });
         }, { threshold: 0.35 });
-        jio.observe(jar);
+        bio.observe(box);
     }
 
     /* ---------- I Also Love: honeycomb (tap for confetti, roulette "surprise me") ---------- */
