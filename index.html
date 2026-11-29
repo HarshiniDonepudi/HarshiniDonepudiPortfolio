@@ -721,8 +721,11 @@
         }
         
         .company-logo img {
+            width: auto;
+            height: auto;
             max-width: 100%;
-            max-height: 80px;
+            max-height: 70px;
+            object-fit: contain;
             transition: all 0.3s ease;
         }
         
@@ -1603,12 +1606,16 @@
         
         .startup-logo {
             margin-top: 20px;
-            width: 60px;
-            height: 60px;
+            width: 64px;
+            height: 64px;
+            flex-shrink: 0;
+            box-sizing: border-box;
+            padding: 6px;
             margin-left: 25px;
-            border-radius: 10px;
+            border-radius: 12px;
             overflow: hidden;
-            background: var(--primary-light);
+            background: #fff;
+            border: 1px solid #eceffb;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1616,7 +1623,8 @@
         
         .startup-logo img {
             width: 100%;
-            height: auto;
+            height: 100%;
+            object-fit: contain;
         }
         
         .startup-title h3 {
@@ -4495,25 +4503,6 @@ blockquote {
 @keyframes hintBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 .timeline-sidebar.collapsed .timeline-hint { display: none; }
 
-.timeline-event .event-year {
-    position: absolute;
-    top: 6px;
-    right: 18px;
-    font-size: 4.2rem;
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -1px;
-    color: var(--primary);
-    opacity: 0.16;
-    pointer-events: none;
-    transition: opacity 0.4s ease, transform 0.4s ease;
-    z-index: 0;
-}
-.timeline-event:hover .event-year,
-.timeline-event.active .event-year {
-    opacity: 0.3;
-    transform: translateY(-3px);
-}
 .timeline-event .event-chapter {
     display: block;
     font-size: 0.72rem;
@@ -4541,8 +4530,6 @@ blockquote {
 .timeline-event.reveal.in-view:hover { transform: translateX(15px); transition-delay: 0s; }
 .timeline-event.reveal.in-view.active { transform: translateX(15px); }
 
-.timeline-sidebar.collapsed .timeline-event .event-year { font-size: 2.4rem; top: 10px; right: 14px; }
-.timeline-sidebar.collapsed .timeline-event h3 { padding-right: 80px; }
 .startup-footer { flex-wrap: wrap; gap: 10px; align-items: center; }
 .startup-status { white-space: nowrap; }
 
@@ -4565,7 +4552,6 @@ blockquote {
         -webkit-backdrop-filter: none;
         background: rgba(255, 255, 255, 0.98);
     }
-    .timeline-event .event-year { font-size: 2.5rem; top: 10px; right: 14px; }
     .timeline-event.reveal.in-view:hover,
     .timeline-event.reveal.in-view.active { transform: none; }
     .event-content.active { scroll-margin-top: 100px; }
@@ -4891,7 +4877,6 @@ blockquote {
             </div>
             <div class="timeline-events">
                 <div class="timeline-event" data-event="event1">
-                    <span class="event-year" aria-hidden="true">2007</span>
                     <span class="event-chapter">Chapter 01</span>
                     <h3><i class="fas fa-house event-icon" aria-hidden="true"></i> The Beginning</h3>
                     <div class="event-date">2007 • Merrimack, New Hampshire, USA</div>
@@ -4899,7 +4884,6 @@ blockquote {
                 </div>
 
                 <div class="timeline-event" data-event="event2">
-                    <span class="event-year" aria-hidden="true">2016</span>
                     <span class="event-chapter">Chapter 02</span>
                     <h3><i class="fas fa-earth-asia event-icon" aria-hidden="true"></i> Cultural Perspective</h3>
                     <div class="event-date">2016 • Vizag, India</div>
@@ -4907,7 +4891,6 @@ blockquote {
                 </div>
 
                 <div class="timeline-event" data-event="event3">
-                    <span class="event-year" aria-hidden="true">2021</span>
                     <span class="event-chapter">Chapter 03</span>
                     <h3><i class="fas fa-lightbulb event-icon" aria-hidden="true"></i> AI Innovation</h3>
                     <div class="event-date">2021 • Las Vegas, USA</div>
@@ -4915,7 +4898,6 @@ blockquote {
                 </div>
 
                 <div class="timeline-event" data-event="event4">
-                    <span class="event-year" aria-hidden="true">2022</span>
                     <span class="event-chapter">Chapter 04</span>
                     <h3><i class="fas fa-microscope event-icon" aria-hidden="true"></i> Clinical Integration</h3>
                     <div class="event-date">2022 • Rochester, MN, USA</div>
@@ -4923,7 +4905,6 @@ blockquote {
                 </div>
 
                 <div class="timeline-event" data-event="event5">
-                    <span class="event-year" aria-hidden="true">2023</span>
                     <span class="event-chapter">Chapter 05</span>
                     <h3><i class="fas fa-city event-icon" aria-hidden="true"></i> Cornell Tech → Thesis Care</h3>
                     <div class="event-date">2023 – Today • New York, USA</div>
@@ -5694,7 +5675,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <!-- Prep'd -->
         <div class="startup-card">
             <div class="startup-header">
-                <div class="startup-logo">
+                <div class="startup-logo" style="padding: 0;">
                     <img src="images/prepd-logo.png" alt="Prep'd Logo">
                 </div>
                 <div class="startup-title">
@@ -5727,7 +5708,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="startup-card">
             <div class="startup-header">
                 <div class="startup-logo">
-                    <img src="images/InsuloCarb.png" alt="Insulocarb Logo">
+                    <img src="images/insulocarb-logo.png" alt="Insulocarb Logo">
                 </div>
                 <div class="startup-title">
                     <h3>Insulocarb</h3>
