@@ -4502,15 +4502,16 @@ blockquote {
     font-size: 4.2rem;
     font-weight: 800;
     line-height: 1;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(82, 113, 255, 0.16);
+    letter-spacing: -1px;
+    color: var(--primary);
+    opacity: 0.16;
     pointer-events: none;
-    transition: all 0.4s ease;
+    transition: opacity 0.4s ease, transform 0.4s ease;
     z-index: 0;
 }
 .timeline-event:hover .event-year,
 .timeline-event.active .event-year {
-    -webkit-text-stroke-color: rgba(82, 113, 255, 0.35);
+    opacity: 0.3;
     transform: translateY(-3px);
 }
 .timeline-event .event-chapter {
@@ -4564,7 +4565,7 @@ blockquote {
         -webkit-backdrop-filter: none;
         background: rgba(255, 255, 255, 0.98);
     }
-    .timeline-event .event-year { font-size: 3rem; right: 12px; }
+    .timeline-event .event-year { font-size: 2.5rem; top: 10px; right: 14px; }
     .timeline-event.reveal.in-view:hover,
     .timeline-event.reveal.in-view.active { transform: none; }
     .event-content.active { scroll-margin-top: 100px; }
