@@ -20,8 +20,19 @@ document.addEventListener('DOMContentLoaded', function () {
     if (globeContainer) {
         var wrap = document.createElement('div');
         wrap.className = 'fun-globe-wrap';
-        wrap.innerHTML = '<canvas class="fun-globe" role="img" aria-label="Spinning globe with a plane flying around it"></canvas>';
+        wrap.innerHTML = '<canvas class="fun-globe" role="img" aria-label="Spinning globe with pins on places I have been"></canvas>' +
+            '<div class="globe-hint">places I\'ve been</div>';
         globeContainer.appendChild(wrap);
+        var places = [
+            { name: 'USA', lat: 39.5, lng: -98.4 },
+            { name: 'Hawaii', lat: 20.8, lng: -156.3 },
+            { name: 'El Salvador', lat: 13.8, lng: -88.9 },
+            { name: 'Iceland', lat: 64.9, lng: -19.0 },
+            { name: 'London', lat: 51.5, lng: -0.1 },
+            { name: 'Dubai', lat: 25.2, lng: 55.3 },
+            { name: 'India', lat: 17.7, lng: 83.2 }
+        ];
+
         var canvas = wrap.querySelector('canvas');
         var ctx = canvas.getContext('2d');
         var D = Math.PI / 180;
@@ -111,13 +122,23 @@ document.addEventListener('DOMContentLoaded', function () {
                 ctx.fillStyle = 'rgba(82,113,255,' + (0.12 + p.z * 0.45).toFixed(3) + ')';
                 ctx.beginPath(); ctx.arc(cx + p.x * R, cy - p.y * R, 0.8 + p.z * 1.1, 0, Math.PI * 2); ctx.fill();
             }
+            // pins (places I've been)
+            var pulse = (Math.sin(performance.now() / 450) + 1) / 2;
+            places.forEach(function (pl) {
+                var p = project(pl.lat, pl.lng);
+                if (p.z <= 0.05) return;
+                var x = cx + p.x * R, y = cy - p.y * R, a = Math.min(1, p.z * 2.2);
+                ctx.beginPath(); ctx.arc(x, y, 6 + pulse * 5, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255,107,107,' + (0.18 * a).toFixed(3) + ')'; ctx.fill();
+                ctx.beginPath(); ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+                ctx.globalAlpha = a; ctx.fillStyle = '#ff6b6b'; ctx.fill();
+                ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.globalAlpha = 1;
+            });
             // in front of the globe
             drawTrail(cx, cy, R, true);
             if (planeFront) drawPlane(cx, cy, R);
-            if (!reduceMotion) {
-                if (!dragging) rotLng += 0.12;
-                planeA += 0.012;
-            }
+            if (!dragging && !reduceMotion) rotLng += 0.12;
+            if (!reduceMotion) planeA += 0.012;
             requestAnimationFrame(draw);
         }
         canvas.addEventListener('pointerdown', function (e) {
@@ -223,7 +244,8 @@ document.addEventListener('DOMContentLoaded', function () {
         });
         var layout = '';
         function buildRows() {
-            var pattern = window.innerWidth >= 700 ? [3, 4, 3] : [2, 3, 2, 3];
+            var n = loveItems.length;
+            var pattern = window.innerWidth >= 700 ? (n === 12 ? [5, 4, 3] : [3, 4, 3]) : (n === 12 ? [2, 3, 2, 3, 2] : [2, 3, 2, 3]);
             var key = pattern.join('');
             if (key === layout) return;
             layout = key;
