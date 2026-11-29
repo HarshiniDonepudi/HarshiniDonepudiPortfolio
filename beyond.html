@@ -6,7 +6,7 @@
     <title>Life Beyond Code - Harshini</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" as="style">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Caveat:wght@700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
     <link rel="stylesheet" href="beyond-code.css">
     <meta name="theme-color" content="#5271ff">
     <script src="analytics.js"></script>
@@ -14,7 +14,7 @@
 <body>
     <!-- Navbar -->
     <nav class="navbar">
-        <a href="index.html" class="logo">Harshini.</a>
+        <a href="index.html" class="logo" aria-label="Harshini Donepudi, home"><span class="logo-mark" aria-hidden="true">H</span></a>
         <ul class="nav-links">
             <li><a href="index.html#about">About</a></li>
             <li><a href="index.html#journey">My Story</a></li>
@@ -48,8 +48,9 @@
     <!-- Hero Section for Life Beyond Code -->
     <header class="beyond-code-hero">
         <div class="hero-content">
-            <h1 class="hero-message">Life Beyond Code</h1>
+            <h1 class="hero-message hero-title"><span class="ht-word">Life</span> <span class="ht-word ht-grad">Beyond</span> <span class="ht-word">Code</span></h1>
             <h3 class="beyond-subtitle">Because there's more to me than semicolons and algorithms</h3>
+            <a href="#explore" class="scroll-cue" aria-label="Scroll to explore"><span>explore</span><i class="fas fa-chevron-down" aria-hidden="true"></i></a>
         </div>
     </header>
 
@@ -58,7 +59,7 @@
     
         
         <!-- Hobby Explorer - Interactive Tab System -->
-        <div class="hobby-explorer">
+        <div class="hobby-explorer" id="explore">
             <div class="hobby-tabs">
                 <div class="tab active" data-tab="cooking" role="button" tabindex="0">
                     <div class="tab-icon"><i class="fas fa-utensils" aria-hidden="true"></i></div>
@@ -182,7 +183,7 @@
                             @____b.e.y.o.n.d____
                         </a>
                         
-                        <div class="creative-quote">"The best art and gifts come from a place of understanding—merging technology and creativity to express what words cannot."</div>
+                        <div class="creative-quote">"The best art and gifts come from a place of understanding, merging technology and creativity to express what words cannot."</div>
                     </div>
                 </div>
                 
@@ -510,5 +511,6 @@
 
     <!-- Scripts -->
     <script src="beyond-code.js"></script>
+    <script src="beyond-fun.js"></script>
 </body>
 </html>

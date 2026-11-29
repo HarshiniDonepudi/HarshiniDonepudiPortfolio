@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Harshini Donepudi</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,300&text=thesis&display=swap">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
@@ -721,8 +722,11 @@
         }
         
         .company-logo img {
+            width: auto;
+            height: auto;
             max-width: 100%;
-            max-height: 80px;
+            max-height: 70px;
+            object-fit: contain;
             transition: all 0.3s ease;
         }
         
@@ -1603,12 +1607,16 @@
         
         .startup-logo {
             margin-top: 20px;
-            width: 60px;
-            height: 60px;
+            width: 64px;
+            height: 64px;
+            flex-shrink: 0;
+            box-sizing: border-box;
+            padding: 6px;
             margin-left: 25px;
-            border-radius: 10px;
+            border-radius: 12px;
             overflow: hidden;
-            background: var(--primary-light);
+            background: #fff;
+            border: 1px solid #eceffb;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1616,7 +1624,8 @@
         
         .startup-logo img {
             width: 100%;
-            height: auto;
+            height: 100%;
+            object-fit: contain;
         }
         
         .startup-title h3 {
@@ -4483,6 +4492,22 @@ blockquote {
     }
 }
 
+
+/* Nav wordmark */
+.logo { display: inline-flex; align-items: center; gap: 10px; color: #2c3e50; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
+.logo-mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #5271ff, #b39ddb);
+    color: #fff; font-size: 1.05rem; font-weight: 700;
+    box-shadow: 0 6px 14px rgba(82, 113, 255, 0.3);
+    transform: rotate(-6deg);
+    transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.logo:hover .logo-mark { transform: rotate(0deg) scale(1.06); }
+.logo-name { color: #2c3e50; }
+.logo-dot { color: #ff6b6b; }
+
 /* ===== Polish & fixes (Nov 2026) ===== */
 /* My Story: chapter cards */
 .timeline-hint {
@@ -4495,24 +4520,6 @@ blockquote {
 @keyframes hintBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 .timeline-sidebar.collapsed .timeline-hint { display: none; }
 
-.timeline-event .event-year {
-    position: absolute;
-    top: 6px;
-    right: 18px;
-    font-size: 4.2rem;
-    font-weight: 800;
-    line-height: 1;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(82, 113, 255, 0.16);
-    pointer-events: none;
-    transition: all 0.4s ease;
-    z-index: 0;
-}
-.timeline-event:hover .event-year,
-.timeline-event.active .event-year {
-    -webkit-text-stroke-color: rgba(82, 113, 255, 0.35);
-    transform: translateY(-3px);
-}
 .timeline-event .event-chapter {
     display: block;
     font-size: 0.72rem;
@@ -4540,8 +4547,6 @@ blockquote {
 .timeline-event.reveal.in-view:hover { transform: translateX(15px); transition-delay: 0s; }
 .timeline-event.reveal.in-view.active { transform: translateX(15px); }
 
-.timeline-sidebar.collapsed .timeline-event .event-year { font-size: 2.4rem; top: 10px; right: 14px; }
-.timeline-sidebar.collapsed .timeline-event h3 { padding-right: 80px; }
 .startup-footer { flex-wrap: wrap; gap: 10px; align-items: center; }
 .startup-status { white-space: nowrap; }
 
@@ -4564,7 +4569,6 @@ blockquote {
         -webkit-backdrop-filter: none;
         background: rgba(255, 255, 255, 0.98);
     }
-    .timeline-event .event-year { font-size: 3rem; right: 12px; }
     .timeline-event.reveal.in-view:hover,
     .timeline-event.reveal.in-view.active { transform: none; }
     .event-content.active { scroll-margin-top: 100px; }
@@ -4585,6 +4589,24 @@ blockquote {
     .resume-download i { font-size: 1.2rem; margin: 0; }
     .back-to-top { bottom: 80px; right: 20px; }
 }
+/* Thesis Care wordmark (matches thesiscare.com) */
+.thesis-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #0f2b4e;
+    font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 2.6rem;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    transition: transform 0.3s ease;
+}
+.thesis-logo svg { width: 40px; height: 40px; flex-shrink: 0; }
+.thesis-logo span { font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 300; }
+.company-card:hover .thesis-logo { transform: scale(1.05); }
+
 /* ===== My Journey: storybook effect ===== */
 .timeline-content {
     position: relative;
@@ -4814,7 +4836,7 @@ blockquote {
     <!-- Navbar -->
 
     <nav class="navbar">
-        <a href="#" class="logo">Harshini.</a>
+        <a href="#" class="logo" aria-label="Harshini Donepudi, home"><span class="logo-mark" aria-hidden="true">H</span></a>
         <ul class="nav-links">
             <li><a href="#about">About</a></li>
             <li><a href="#journey">My Story</a></li>
@@ -4890,7 +4912,6 @@ blockquote {
             </div>
             <div class="timeline-events">
                 <div class="timeline-event" data-event="event1">
-                    <span class="event-year" aria-hidden="true">2007</span>
                     <span class="event-chapter">Chapter 01</span>
                     <h3><i class="fas fa-house event-icon" aria-hidden="true"></i> The Beginning</h3>
                     <div class="event-date">2007 • Merrimack, New Hampshire, USA</div>
@@ -4898,7 +4919,6 @@ blockquote {
                 </div>
 
                 <div class="timeline-event" data-event="event2">
-                    <span class="event-year" aria-hidden="true">2016</span>
                     <span class="event-chapter">Chapter 02</span>
                     <h3><i class="fas fa-earth-asia event-icon" aria-hidden="true"></i> Cultural Perspective</h3>
                     <div class="event-date">2016 • Vizag, India</div>
@@ -4906,7 +4926,6 @@ blockquote {
                 </div>
 
                 <div class="timeline-event" data-event="event3">
-                    <span class="event-year" aria-hidden="true">2021</span>
                     <span class="event-chapter">Chapter 03</span>
                     <h3><i class="fas fa-lightbulb event-icon" aria-hidden="true"></i> AI Innovation</h3>
                     <div class="event-date">2021 • Las Vegas, USA</div>
@@ -4914,7 +4933,6 @@ blockquote {
                 </div>
 
                 <div class="timeline-event" data-event="event4">
-                    <span class="event-year" aria-hidden="true">2022</span>
                     <span class="event-chapter">Chapter 04</span>
                     <h3><i class="fas fa-microscope event-icon" aria-hidden="true"></i> Clinical Integration</h3>
                     <div class="event-date">2022 • Rochester, MN, USA</div>
@@ -4922,7 +4940,6 @@ blockquote {
                 </div>
 
                 <div class="timeline-event" data-event="event5">
-                    <span class="event-year" aria-hidden="true">2023</span>
                     <span class="event-chapter">Chapter 05</span>
                     <h3><i class="fas fa-city event-icon" aria-hidden="true"></i> Cornell Tech → Thesis Care</h3>
                     <div class="event-date">2023 – Today • New York, USA</div>
@@ -4945,11 +4962,11 @@ blockquote {
             </div>
 
             <p class="event-description">
-                Born and raised in Merrimack, New Hampshire, my journey into healthcare began at the age of six when I was diagnosed with Type 1 diabetes at the Joslin Diabetes Center, a Harvard-affiliated leader in diabetes care. At the time, Type 1 was rare, and managing it meant constant finger pricks, insulin shots, and calculations—CGMs and automated insulin delivery didn’t exist.
+                Born and raised in Merrimack, New Hampshire, my journey into healthcare began at the age of six when I was diagnosed with Type 1 diabetes at the Joslin Diabetes Center, a Harvard-affiliated leader in diabetes care. At the time, Type 1 was rare, and managing it meant constant finger pricks, insulin shots, and calculations. CGMs and automated insulin delivery didn’t exist.
 
 Sitting in those hospital rooms, surrounded by doctors discussing blood sugar levels and long-term complications, I didn’t fully understand what was happening. But I did understand one thing: this was going to be my lifelong fight.
 
-My first glimpse of health technology came through Rufus, the JDRF teddy bear, who helped me learn how to take insulin shots. That bear, combined with Joslin’s world-class care, planted the first seed—one day, I would find a way to make diabetes easier to manage, or maybe even cure it.
+My first glimpse of health technology came through Rufus, the JDRF teddy bear, who helped me learn how to take insulin shots. That bear, combined with Joslin’s world-class care, planted the first seed: one day, I would find a way to make diabetes easier to manage, or maybe even cure it.
             </p>
 
             <div class="event-highlights">
@@ -4980,7 +4997,7 @@ My first glimpse of health technology came through Rufus, the JDRF teddy bear, w
             </div>
 
             <p class="event-description">
-                When I moved to Visakhapatnam, India, I was struck by the stark contrast in healthcare access. While I had grown up with advanced diabetes care, I saw children struggling with limited resources and stigma. At 15, I volunteered with the Diabetic Child Society, developing digital tools for diabetes management, and later worked with Lions Club International’s cancer initiative, creating hospital information systems during COVID-19. These experiences showed me that technology wasn’t just a tool—it was a lifeline.
+                When I moved to Visakhapatnam, India, I was struck by the stark contrast in healthcare access. While I had grown up with advanced diabetes care, I saw children struggling with limited resources and stigma. At 15, I volunteered with the Diabetic Child Society, developing digital tools for diabetes management, and later worked with Lions Club International’s cancer initiative, creating hospital information systems during COVID-19. These experiences showed me that technology wasn’t just a tool; it was a lifeline.
 
                 While studying Computer Science and Engineering, I merged my love for coding and AI with my passion for healthcare innovation. Though I came from a pure tech background, I knew my purpose was in bridging medicine and technology to make healthcare smarter, more accessible, and patient-focused.
             </p>
@@ -5047,7 +5064,7 @@ My first glimpse of health technology came through Rufus, the JDRF teddy bear, w
 
             <p class="event-description">
                 Growing up, Mayo Clinic felt larger than life. When my sister worked there as a research assistant, I heard firsthand about groundbreaking discoveries that shaped patient care. Inspired by its impact, I dreamed of contributing to research that could change lives. That opportunity came when I joined Mayo Clinic, working on AI-driven predictive models for Alzheimer’s, diabetes, and medical imaging applications.</p> 
-              <p class="event-description"> One of my most impactful projects was studying the link between Alzheimer’s and diabetes, exploring how metabolic health affects neurological decline. I developed AI models to detect early cognitive decline in diabetic patients, reinforcing the role of predictive analytics in disease prevention. Collaborating with radiologists, I built a breast cancer imaging model to improve early detection using AI. This introduced me to OMICs—integrating genomics, proteomics, and metabolomics into AI-driven healthcare. I also worked on multi-modal disease prediction models, combining medical imaging, lab results, and genetic data to advance precision medicine.
+              <p class="event-description"> One of my most impactful projects was studying the link between Alzheimer’s and diabetes, exploring how metabolic health affects neurological decline. I developed AI models to detect early cognitive decline in diabetic patients, reinforcing the role of predictive analytics in disease prevention. Collaborating with radiologists, I built a breast cancer imaging model to improve early detection using AI. This introduced me to OMICs, integrating genomics, proteomics, and metabolomics into AI-driven healthcare. I also worked on multi-modal disease prediction models, combining medical imaging, lab results, and genetic data to advance precision medicine.
 
 This experience expanded my focus beyond diabetes, highlighting the need for AI-driven diagnostics across multiple diseases.
 </p>
@@ -5121,7 +5138,7 @@ This experience expanded my focus beyond diabetes, highlighting the need for AI-
 <!-- Trovo Health -->
 <div class="company-card">
     <div class="company-logo">
-        <img src="images/trovohealth_logo.jpeg" alt="Thesis Care (formerly Trovo Health) Logo" width="125" height="125" loading="lazy">
+        <span class="thesis-logo" role="img" aria-label="Thesis Care logo"><svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true"><defs><mask id="thesis-mark-cutout"><rect width="100" height="100" fill="white"/><rect x="35" y="35" width="30" height="30" rx="8" fill="black"/></mask></defs><rect x="16.75" y="16.75" width="66.5" height="66.5" rx="16" transform="rotate(45 50 50)" fill="currentColor" mask="url(#thesis-mark-cutout)"/></svg><span>thesis</span></span>
     </div>
     <div class="company-info">
         <div class="company-header">
@@ -5468,7 +5485,7 @@ This experience expanded my focus beyond diabetes, highlighting the need for AI-
                 <div class="project-image" style="background-image: url('images/Digital-Fab-OG.jpg')"></div>
                 <div class="project-content">
                     <h3>WireBender3D</h3>
-                    <p>Visual wire-bending design tool that eliminates coding and provides manufacturability feedback—making industrial wire-bending accessible to non-technical users</p>
+                    <p>Visual wire-bending design tool that eliminates coding and provides manufacturability feedback, making industrial wire-bending accessible to non-technical users</p>
                     <div class="project-links">
                         <a href="https://www.youtube.com/watch?v=ovR8ysb_PhI" class="project-link demo">
                             <i class="fas fa-external-link-alt"></i>
@@ -5693,7 +5710,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <!-- Prep'd -->
         <div class="startup-card">
             <div class="startup-header">
-                <div class="startup-logo">
+                <div class="startup-logo" style="padding: 0;">
                     <img src="images/prepd-logo.png" alt="Prep'd Logo">
                 </div>
                 <div class="startup-title">
@@ -5726,7 +5743,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="startup-card">
             <div class="startup-header">
                 <div class="startup-logo">
-                    <img src="images/InsuloCarb.png" alt="Insulocarb Logo">
+                    <img src="images/insulocarb-logo.png" alt="Insulocarb Logo">
                 </div>
                 <div class="startup-title">
                     <h3>Insulocarb</h3>
@@ -5768,7 +5785,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div class="startup-content">
         <p class="startup-description">
-            More than just a scheduler—a mental wellbeing guardian that combats burnout before it begins. By orchestrating your time with AI precision, Juggl ensures you maintain the work-life balance essential for long-term success and happiness.
+            More than just a scheduler: a mental wellbeing guardian that combats burnout before it begins. By orchestrating your time with AI precision, Juggl ensures you maintain the work-life balance essential for long-term success and happiness.
         </p>
         <div class="startup-metrics">
             <div class="startup-metric">
@@ -5782,7 +5799,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
         <div class="startup-footer">
             <span class="startup-status status-exit">Exited</span>
-            <span class="startup-note">Exited, founder’s still leading — go support her!</span>
+            <span class="startup-note">Exited, founder’s still leading. Go support her!</span>
             <a href="https://juggl.ai/" class="startup-link">Learn More <i class="fas fa-arrow-right"></i></a>
         </div>
     </div>
